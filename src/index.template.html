@@ -61,10 +61,7 @@
     .header-icon-button { display: inline-grid; place-items: center; }
     .header-icon-button svg { width: 20px; height: 20px; display: block; }
     .main { width: min(1100px,100%); margin: 0 auto; padding: 18px clamp(14px,2.8vw,30px) 32px; }
-    .task-intro { margin: 0 0 12px; }
-    .task-intro h2 { margin: 0; font-size: clamp(17px,2.7vw,20px); font-weight: 700; line-height: 1.3; }
-    .task-intro p,.create-hint { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
-    .create-hint { margin: 0 0 10px; }
+    .create-hint { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
     .work-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .local-badge { display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; margin-top: 3px; padding: 7px 0; border: 0; border-radius: 0; color: var(--accent); background: transparent; font-size: 12px; font-weight: 500; white-space: nowrap; }
     .local-badge svg { width: 15px; height: 15px; }
@@ -181,9 +178,9 @@
     .compare-status[data-state="matched"] { color: var(--accent); }
     .compare-record-name { display: block; color: var(--muted); font-weight: 400; }
     .compare-record-name[hidden] { display: none; }
-    .restore-divider { display: flex; align-items: center; gap: 12px; margin: 22px 0 14px; color: var(--muted); font-size: 13px; font-weight: 650; }
-    .restore-divider > span { text-align: center; }
-    .restore-divider::before,.restore-divider::after { content: ''; height: 1px; flex: 1; background: var(--line); }
+    .webp-method { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 16px; }
+    .webp-method h2 { margin: 0; font-size: 17px; }
+    .webp-method > p { margin: 2px 0 10px; color: var(--muted); font-size: 13px; }
     .restore-video { margin-top: 14px; display: grid; place-items: center; overflow: hidden; }
     .restore-video[hidden] { display: none; }
     .restore-video video, .restore-video img { width: min(100%, 900px); height: auto; aspect-ratio: 1 / 1; object-fit: contain; border-radius: 12px; background: #fff; display: block; }
@@ -200,10 +197,23 @@
     footer { width: min(1100px,100%); margin: auto; padding: 0 clamp(14px,2.8vw,30px) 28px; color: var(--muted); font-size: 12px; }
     .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 12px; border-top: 1px solid var(--line); }
     .footer-inner a { color: inherit; text-underline-offset: 3px; }
-    .app-info { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 6px 0 0; font-size: 13px; }
-    .app-info dt { color: var(--muted); }
-    .app-info dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
-    .app-info time { white-space: normal; }
+    .build-details { border:0;border-radius:0;background:transparent; margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line); }
+    .build-details>summary { display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 2px;cursor:pointer;list-style:none;font-size:14px;font-weight:650;color:var(--text); }
+    .build-details>summary::-webkit-details-marker { display:none; }
+    .build-details>summary:hover { color:var(--accent); }
+    .about-icon { width:19px;height:19px;flex:0 0 auto;color:var(--accent); }
+    .about-chevron { width:16px;height:16px;flex:0 0 auto;margin-left:auto;color:var(--muted); }
+    .build-details[open] .about-chevron { transform:rotate(180deg); }
+    .about-list { margin:0;padding:0 2px 10px; }
+    .about-row { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:baseline;gap:8px 14px;padding:11px 0; }
+    .about-row+.about-row { border-top:1px solid var(--line); }
+    .about-row dt { color:var(--muted);font-size:12px; }
+    .about-row dd { margin:0;min-width:0;overflow-wrap:anywhere;text-align:right;font-size:13px;font-weight:550; }
+    .about-row dd#helpVersion { font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums; }
+    .about-row #helpBuildUtc { font-size:12px;font-variant-numeric:tabular-nums; }
+    .license-details { border:0;border-radius:0;background:transparent; border-top:1px solid var(--line); }
+    .license-details>summary { min-height:44px;padding:12px 2px;color:var(--accent);cursor:pointer;font-size:12px;font-weight:600; }
+    .license-text, .dialog-body .license-text { margin:0 0 14px;padding:0 2px;color:var(--muted);font-family:inherit;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere; }
     .result-head > div { min-width: 0; overflow-wrap: anywhere; }
     .toast { position: fixed; right: 18px; bottom: 18px; z-index: 50; max-width: min(380px,calc(100vw - 36px)); padding: 11px 14px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); box-shadow: var(--shadow-md); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .18s ease,transform .18s ease; }
     .toast.show { opacity: 1; transform: translateY(0); }
@@ -246,7 +256,6 @@
       .brand-mark { width: 34px; height: 34px; border-radius:25%; }
       .brand-name { font-size: 15px; }
       .main { padding-top: 12px; }
-      .task-intro { margin-bottom: 8px; }
       .work-head { flex-direction: column-reverse; align-items: stretch; gap: 0; margin-bottom: 8px; }
       .local-badge { align-self: flex-end; padding-block: 3px; font-size: 11px; }
       .mode-switch { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -301,13 +310,9 @@
 
   <main class="main">
     <!-- APP:BEGIN Optical File application -->
-    <div class="task-intro">
-      <h2 data-i18n="introTitle">小さなファイルを、動くQRに。</h2>
-      <p data-i18n="introBody">動くQRをWebPで保存。別の端末のカメラで読み取るか、WebPを開いて元に戻せます。</p>
-    </div>
     <div class="work-head">
       <div class="mode-switch" role="tablist" data-i18n-aria-label="modeLabel" aria-label="作業の切り替え">
-        <button class="mode-tab" id="createTab" role="tab" aria-selected="true" aria-controls="createPanel" type="button" data-i18n="createTab">Animated QRを作る</button>
+        <button class="mode-tab" id="createTab" role="tab" aria-selected="true" aria-controls="createPanel" type="button" data-i18n="createTab">QRを作る</button>
         <button class="mode-tab" id="restoreTab" role="tab" aria-selected="false" aria-controls="restorePanel" tabindex="-1" type="button" data-i18n="restoreTab">QRから復元</button>
       </div>
       <div class="local-badge">
@@ -317,12 +322,12 @@
     </div>
 
     <section class="panel" id="createPanel" role="tabpanel" aria-labelledby="createTab">
-      <p class="create-hint" data-i18n="createHint">別の端末で読み取るときは、作ったQRを全画面に表示します。</p>
+      <p class="create-hint" data-i18n="createHint">元のファイルを選んで、動くQR（WebP）を作ります。</p>
       <label class="drop-zone" id="sourceDropZone">
         <input id="sourceInput" type="file">
         <span>
           <span class="drop-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M5 13v6h14v-6"/></svg></span>
-          <span class="drop-title" data-i18n="sourceDropTitle">ファイルを選択</span>
+          <span class="drop-title" data-i18n="sourceDropTitle">元のファイルを選ぶ</span>
           <span class="drop-body" data-i18n="sourceDropBody">またはここへドロップ · 最大1 MiB</span>
         </span>
       </label>
@@ -333,6 +338,20 @@
           <div style="min-width:0"><span class="file-name" id="sourceFileName"></span><span class="file-meta" id="sourceFileMeta"></span></div>
         </div>
         <button class="icon-button" id="replaceSourceButton" type="button" data-i18n-title="replaceFile" data-i18n-aria-label="replaceFile" title="別のファイル" aria-label="別のファイル"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/></svg></button>
+      </div>
+
+      <div class="warning" id="sourceSizeWarning" hidden data-i18n="largeSourceWarning">512 KiBを超えるとフレーム数がかなり増えます。カメラ復元を優先してQRを大きめにしているため、1 MiB以下限定です。</div>
+      <div class="warning" id="recordingWarning" hidden></div>
+
+      <div class="action-row">
+        <button class="button primary" id="generateButton" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 11 7-11 7z"/></svg><span data-i18n="generate">動くQRを作る</span></button>
+        <button class="button" id="cancelGenerateButton" type="button" hidden data-i18n="cancel">キャンセル</button>
+      </div>
+
+      <div class="status-card" id="generateStatus" hidden aria-live="polite">
+        <div class="status-top"><p class="status-title" id="generateStatusTitle">—</p><span class="status-value" id="generateStatusValue">0%</span></div>
+        <div class="progress"><div id="generateProgress"></div></div>
+        <p class="status-text" id="generateStatusText"></p>
       </div>
 
       <div class="settings" id="createSettings">
@@ -360,20 +379,6 @@
         <div class="metric"><strong id="frameEstimate">—</strong><span data-i18n="framesLabel">データフレーム</span></div>
         <div class="metric"><strong id="durationEstimate">—</strong><span data-i18n="durationLabel">目安時間</span></div>
         <div class="metric"><strong id="outputEstimate">—</strong><span data-i18n="outputLabel">WebPサイズ目安</span></div>
-      </div>
-
-      <div class="warning" id="sourceSizeWarning" hidden data-i18n="largeSourceWarning">512 KiBを超えるとフレーム数がかなり増えます。カメラ復元を優先してQRを大きめにしているため、1 MiB以下限定です。</div>
-      <div class="warning" id="recordingWarning" hidden></div>
-
-      <div class="action-row">
-        <button class="button primary" id="generateButton" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 11 7-11 7z"/></svg><span data-i18n="generate">Animated WebPを生成</span></button>
-        <button class="button" id="cancelGenerateButton" type="button" hidden data-i18n="cancel">キャンセル</button>
-      </div>
-
-      <div class="status-card" id="generateStatus" hidden aria-live="polite">
-        <div class="status-top"><p class="status-title" id="generateStatusTitle">—</p><span class="status-value" id="generateStatusValue">0%</span></div>
-        <div class="progress"><div id="generateProgress"></div></div>
-        <p class="status-text" id="generateStatusText"></p>
       </div>
 
       <div class="result" id="createResult" hidden>
@@ -404,8 +409,8 @@
 
     <section class="panel" id="restorePanel" role="tabpanel" aria-labelledby="restoreTab" hidden>
       <div class="camera-card">
-        <h2 data-i18n="cameraTitle">カメラで読み取る</h2>
-        <p data-i18n="cameraBody">別の端末に表示したQR全体を枠に合わせます。</p>
+        <h2 data-i18n="cameraTitle">画面のQRをカメラで読む</h2>
+        <p data-i18n="cameraBody">別の端末に動くQRを表示し、カメラを開始します。</p>
         <div class="action-row">
           <button class="button primary" id="startCameraButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2l1.2-2h5.6L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-i18n="startCamera">カメラを開始</span></button>
           <button class="button" id="stopCameraButton" type="button" hidden data-i18n="stopCamera">カメラを停止</button>
@@ -431,39 +436,41 @@
         </div>
       </div>
 
-      <div class="restore-divider"><span data-i18n="orWebp">WebPから復元（カメラ不要）</span></div>
+      <section class="webp-method" aria-labelledby="webpMethodTitle">
+        <h2 id="webpMethodTitle" data-i18n="webpMethodTitle">保存したWebPから復元</h2>
+        <p data-i18n="webpMethodBody">Optical Fileで作ったWebPがあれば、カメラは不要です。</p>
+        <label class="drop-zone" id="videoDropZone">
+          <input id="videoInput" type="file" accept="image/webp,.webp">
+          <span>
+            <span class="drop-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="m17 10 4-2v8l-4-2z"/></svg></span>
+            <span class="drop-title" data-i18n="videoDropTitle">WebPファイルを選ぶ</span>
+            <span class="drop-body" data-i18n="videoDropBody">またはここへドロップ · .webp</span>
+          </span>
+        </label>
 
-      <label class="drop-zone" id="videoDropZone">
-        <input id="videoInput" type="file" accept="image/webp,.webp">
-        <span>
-          <span class="drop-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="m17 10 4-2v8l-4-2z"/></svg></span>
-          <span class="drop-title" data-i18n="videoDropTitle">Animated WebPを選択</span>
-          <span class="drop-body" data-i18n="videoDropBody">またはここへドロップ · .webp</span>
-        </span>
-      </label>
-
-      <div class="file-card" id="videoFileCard" hidden>
-        <div class="file-main">
-          <div class="file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div>
-          <div style="min-width:0"><span class="file-name" id="videoFileName"></span><span class="file-meta" id="videoFileMeta"></span></div>
+        <div class="file-card" id="videoFileCard" hidden>
+          <div class="file-main">
+            <div class="file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div>
+            <div style="min-width:0"><span class="file-name" id="videoFileName"></span><span class="file-meta" id="videoFileMeta"></span></div>
+          </div>
+          <button class="icon-button" id="replaceVideoButton" type="button" data-i18n-title="replaceVideo" data-i18n-aria-label="replaceVideo" title="別のWebP" aria-label="別のWebP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/></svg></button>
         </div>
-        <button class="icon-button" id="replaceVideoButton" type="button" data-i18n-title="replaceVideo" data-i18n-aria-label="replaceVideo" title="別のWebP" aria-label="別のWebP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/></svg></button>
-      </div>
 
-      <div class="action-row">
-        <button class="button" id="scanButton" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M8 8h8v8H8z"/></svg><span data-i18n="startScan">解析を開始</span></button>
-        <button class="button" id="stopScanButton" type="button" hidden data-i18n="stopScan">停止</button>
-        <button class="button danger" id="resetRestoreButton" type="button" disabled data-i18n="resetRestore">復元状態をリセット</button>
-      </div>
-
-      <div class="restore-video" id="restoreVideoWrap" hidden>
-        <img id="restoreVideo" alt="Animated QR preview" hidden>
-        <div class="preview-fallback" id="restorePreviewFallback" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 15 3-3 2 2 3-4 3 5"/><path d="M8 9h.01"/></svg>
-          <strong data-i18n="previewUnavailable">プレビューを表示できません</strong>
-          <span data-i18n="restorePreviewFallbackBody">画像表示に対応していない場合でも、WebPの直接解析はそのまま利用できます。</span>
+        <div class="action-row">
+          <button class="button primary" id="scanButton" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M8 8h8v8H8z"/></svg><span data-i18n="startScan">WebPから復元する</span></button>
+          <button class="button" id="stopScanButton" type="button" hidden data-i18n="stopScan">停止</button>
         </div>
-      </div>
+
+        <div class="restore-video" id="restoreVideoWrap" hidden>
+          <img id="restoreVideo" alt="Animated QR preview" hidden>
+          <div class="preview-fallback" id="restorePreviewFallback" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 15 3-3 2 2 3-4 3 5"/><path d="M8 9h.01"/></svg>
+            <strong data-i18n="previewUnavailable">プレビューを表示できません</strong>
+            <span data-i18n="restorePreviewFallbackBody">画像表示に対応していない場合でも、WebPの直接解析はそのまま利用できます。</span>
+          </div>
+        </div>
+
+      </section>
 
       <div class="status-card" id="restoreStatus" hidden aria-live="polite">
         <div class="status-top"><p class="status-title" id="restoreStatusTitle">—</p><span class="status-value" id="restoreStatusValue">0%</span></div>
@@ -474,6 +481,9 @@
           <div class="restore-stat"><strong id="missingCount">—</strong><span data-i18n="missingLabel">不足</span></div>
           <div class="restore-stat"><strong id="invalidCount">0</strong><span data-i18n="invalidLabel">破損フレーム</span></div>
           <div class="restore-stat"><strong id="scanPassCount">0</strong><span data-i18n="passLabel">解析回数</span></div>
+        </div>
+        <div class="action-row">
+          <button class="button danger" id="resetRestoreButton" type="button" disabled data-i18n="resetRestore">復元状態をリセット</button>
         </div>
       </div>
 
@@ -532,8 +542,8 @@
     <div class="dialog-header"><h2 id="helpTitle" data-i18n="helpTitle">使い方と注意事項</h2><button class="dialog-close" id="closeHelpButton" type="button" data-i18n-title="close" data-i18n-aria-label="close" title="閉じる" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button></div>
     <div class="dialog-body">
       <!-- APP:HELP:BEGIN -->
-      <h3 data-i18n="helpCreateTitle">Animated QRを作る</h3>
-      <ol><li data-i18n="helpCreate1">「Animated QRを作る」で1 MiB以下のファイルを選びます。カメラ復元しやすいよう、上限自体を1 MiBにしています。</li><li data-i18n="helpCreate2">通常は「カメラ優先：1個」「6 fps」がおすすめです。1枚のQRを大きく粗くして、画面撮影で読み取りやすくしています。</li><li data-i18n="helpCreate3">完成したAnimated WebPを保存します。</li></ol>
+      <h3 data-i18n="helpCreateTitle">動くQRを作る</h3>
+      <ol><li data-i18n="helpCreate1">「QRを作る」で1 MiB以下のファイルを選びます。カメラ復元しやすいよう、上限自体を1 MiBにしています。</li><li data-i18n="helpCreate2">通常は「カメラ優先：1個」「6 fps」がおすすめです。1枚のQRを大きく粗くして、画面撮影で読み取りやすくしています。</li><li data-i18n="helpCreate3">完成したAnimated WebPを保存します。</li></ol>
       <h3 data-i18n="helpRestoreTitle">Animated QRから復元</h3>
       <ol><li data-i18n="helpRestore1">別端末でAnimated QRを表示して「カメラを開始」を押し、QR全体を枠に合わせます。WebPファイルを直接選んで解析することもできます。</li><li data-i18n="helpRestore2">カメラ読み取りではデータQRをメタデータより先に拾っても仮保存します。メタデータQRも約2秒ごとに再表示されるため、先頭を待つ必要はありません。</li><li data-i18n="helpRestore3">すべて揃うとSHA-256で検証し、一致した場合だけ元ファイルを保存できます。</li></ol>
       <p data-i18n="helpReceipt">復元に成功したら「検証記録を保存」でJSONを保存できます。元ファイルのデータは含まず、ファイル名・サイズ・完全なSHA-256と転送情報を記録します。ファイルを特定できる場合があるため、共有前に確認してください。チェックサム一致は暗号化・認証・署名付き証明書ではありません。リセットや別のWebPへの切り替えで現在の結果は消去され、再検証が必要です。</p>
@@ -546,12 +556,46 @@
       <p data-i18n="helpCameraFallback">カメラが見つからない場合や、アクセスが許可されていない場合は、保存したWebPを直接選べます。WebPの直接解析にはImageDecoder対応ブラウザーが必要です。</p>
       <p class="dialog-note" data-i18n="helpOffline">CRC32で各データブロックを、SHA-256で復元ファイル全体を検証します。ただし欠落訂正や暗号化を行うツールではありません。</p>
       <p><span data-i18n="formatLabel">形式</span>: BK3M / BK2D · Animated WebP</p>
-      <h3 data-i18n="appInfoTitle">アプリ情報</h3>
-      <dl class="app-info">
-        <dt data-i18n="versionLabel">バージョン</dt><dd id="helpVersion"></dd>
-        <dt data-i18n="licenseLabel">ライセンス</dt><dd>MIT</dd>
-        <dt data-i18n="buildLabel">ビルド日時</dt><dd><time id="helpBuildUtc"></time></dd>
-      </dl>
+      <details class="build-details">
+        <summary>
+          <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
+          <span data-i18n="appInfoTitle">アプリ情報</span>
+          <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <dl class="about-list">
+          <div class="about-row"><dt data-i18n="versionLabel">バージョン</dt><dd id="helpVersion">—</dd></div>
+          <div class="about-row"><dt data-i18n="licenseLabel">ライセンス</dt><dd>MIT License</dd></div>
+          <div class="about-row"><dt data-i18n="buildLabel">生成日時</dt><dd><time id="helpBuildUtc">—</time></dd></div>
+        </dl>
+        <details class="license-details">
+          <summary data-i18n="licenseTextTitle">ライセンス全文</summary>
+          <pre id="appLicenseText" class="license-text">MIT License
+
+Copyright (c) 2026 ttomohisa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+        </details>
+        <details class="license-details">
+          <summary data-i18n="thirdPartyTitle">使用ライブラリ</summary>
+          <dl id="aboutLibraries" class="about-list"></dl>
+        </details>
+      </details>
       <!-- APP:HELP:END -->
     </div>
   </dialog>
@@ -636,10 +680,10 @@
           compareReadError:"この端末で照合できませんでした。ファイルを選び直してお試しください。",
           helpCompare:"あとでファイルを確認するには「QRから復元」の「保存済みファイルを照合」を開き、検証記録（JSON）とファイルを選んで「照合する」を押します。改名したファイルも確認できます。選択内容と結果は保存されません。",
           helpCameraFallback:'カメラが見つからない場合や、アクセスが許可されていない場合は、保存したWebPを直接選べます。WebPの直接解析にはImageDecoder対応ブラウザーが必要です。',
-          introTitle:'小さなファイルを、動くQRに。', introBody:'動くQRをWebPで保存。別の端末のカメラで読み取るか、WebPを開いて元に戻せます。', createHint:'別の端末で読み取るときは、作ったQRを全画面に表示します。',
-          animatedPreviewLabel:'保存するアニメーション', stillPreviewLabel:'最後のコマ（静止画）', modeLabel:'作業の切り替え', appInfoTitle:'アプリ情報', versionLabel:'バージョン', licenseLabel:'ライセンス', buildLabel:'ビルド日時', helpTitle:'使い方と注意事項', close:'閉じる', localBadge:'完全ローカル処理',
-          createTab:'Animated QRを作る', restoreTab:'QRから復元', sourceDropTitle:'ファイルを選択', sourceDropBody:'またはここへドロップ · 最大1 MiB', replaceFile:'別のファイル', layoutLabel:'1フレームのQR数', fastMode:'速度優先：4個', compatMode:'カメラ優先：1個', fpsLabel:'フレームレート', chunksLabel:'データブロック', framesLabel:'データフレーム', durationLabel:'目安時間', outputLabel:'WebPサイズ目安', largeSourceWarning:'512 KiBを超えるとフレーム数がかなり増えます。カメラ復元を優先してQRを大きめにしているため、1 MiB以下限定です。', generate:'Animated WebPを生成', cancel:'キャンセル', videoReady:'Animated QRを作成しました', downloadVideo:'WebPを保存', fullscreenQr:'QRを全画面表示', testRestore:'このWebPを復元テスト', cameraTitle:'カメラで読み取る', cameraBody:'別の端末に表示したQR全体を枠に合わせます。', startCamera:'カメラを開始', stopCamera:'カメラを停止', cameraAlign:'QR全体を枠に合わせてください', exposureLabel:'露出補正', exposureHint:'画面が白く光る場合は、左へ動かすと白飛びを抑えられます。', orWebp:'WebPから復元（カメラ不要）', videoDropTitle:'Animated WebPを選択', videoDropBody:'またはここへドロップ · .webp', replaceVideo:'別のWebP', scanSpeedLabel:'解析速度', scanReliable:'確実 · 1×', scanFast:'高速 · 2×', scanTurbo:'ターボ · 3×', decodeModeBody:'Animated WebPのフレームを表示時間を待たずに直接解析します。', startScan:'WebPを解析', stopScan:'停止', resetRestore:'復元状態をリセット', acceptedLabel:'取得済み', missingLabel:'不足', invalidLabel:'破損フレーム', passLabel:'解析回数', restoreReady:'元のファイルを復元しました', downloadRestored:'元のファイルを保存', downloadReceipt:'検証記録を保存', receiptPrivacy:'検証記録にはファイル名・サイズ・SHA-256が含まれ、ファイルを特定できる場合があります。共有前に内容を確認してください。', savedReceipt:'検証記録を保存しました。', helpReceipt:'復元に成功したら「検証記録を保存」でJSONを保存できます。元ファイルのデータは含まず、ファイル名・サイズ・完全なSHA-256と転送情報を記録します。ファイルを特定できる場合があるため、共有前に確認してください。チェックサム一致は暗号化・認証・署名付き証明書ではありません。リセットや別のWebPへの切り替えで現在の結果は消去され、再検証が必要です。', previewUnavailable:'プレビューを表示できません', generatedPreviewFallbackBody:'WebPは生成済みです。保存や復元テストはそのまま利用できます。', restorePreviewFallbackBody:'画像表示に対応していない場合でも、WebPの直接解析はそのまま利用できます。',
-          helpCreateTitle:'Animated QRを作る', helpCreate1:'「Animated QRを作る」で1 MiB以下のファイルを選びます。カメラ復元しやすいよう、上限自体を1 MiBにしています。', helpCreate2:'通常は「カメラ優先：1個」「6 fps」がおすすめです。1枚のQRを大きく粗くして、画面撮影で読み取りやすくしています。', helpCreate3:'完成したAnimated WebPを保存します。', helpRestoreTitle:'Animated QRから復元', helpRestore1:'別端末でAnimated QRを表示して「カメラを開始」を押し、QR全体を枠に合わせます。WebPファイルを直接選んで解析することもできます。', helpRestore2:'カメラ読み取りではデータQRをメタデータより先に拾っても仮保存します。メタデータQRも約2秒ごとに再表示されるため、先頭を待つ必要はありません。', helpRestore3:'すべて揃うとSHA-256で検証し、一致した場合だけ元ファイルを保存できます。', helpPrivacyTitle:'プライバシー', helpPrivacyBody:'ファイル、WebP、解析結果はこのブラウザー内だけで処理されます。このアプリは実行時にネットワーク接続しません。', helpNotesTitle:'注意事項', helpNoteEncryption:'生成したAnimated WebPには元ファイルのデータが入っています。暗号化はしていないため、WebPを持つ人は元ファイルを復元できます。', helpNoteSize:'QRを読み取りやすくするため、1 MiB以下の小さなファイル専用です。Animated WebPは元ファイルよりかなり大きくなる場合があります。', helpNoteCodec:'出力はAnimated WebPです。カメラ復元では別端末に表示して読み取れます。WebPファイルを直接解析する場合はImageDecoder対応ブラウザーが必要です。', helpNoteDrops:'QRの読み取りに失敗したフレームがあっても、同じWebPを再解析すると不足分だけ補完できます。', helpOffline:'CRC32で各データブロックを、SHA-256で復元ファイル全体を検証します。ただし欠落訂正や暗号化を行うツールではありません。',
+          createHint:'元のファイルを選んで、動くQR（WebP）を作ります。', webpMethodTitle:'保存したWebPから復元', webpMethodBody:'Optical Fileで作ったWebPがあれば、カメラは不要です。', licenseTextTitle:'ライセンス全文', thirdPartyTitle:'使用ライブラリ',
+          animatedPreviewLabel:'保存するアニメーション', stillPreviewLabel:'最後のコマ（静止画）', modeLabel:'作業の切り替え', appInfoTitle:'アプリ情報', versionLabel:'バージョン', licenseLabel:'ライセンス', buildLabel:'生成日時', helpTitle:'使い方と注意事項', close:'閉じる', localBadge:'完全ローカル処理',
+          createTab:'QRを作る', restoreTab:'QRから復元', sourceDropTitle:'元のファイルを選ぶ', sourceDropBody:'またはここへドロップ · 最大1 MiB', replaceFile:'別のファイル', layoutLabel:'1フレームのQR数', fastMode:'速度優先：4個', compatMode:'カメラ優先：1個', fpsLabel:'フレームレート', chunksLabel:'データブロック', framesLabel:'データフレーム', durationLabel:'目安時間', outputLabel:'WebPサイズ目安', largeSourceWarning:'512 KiBを超えるとフレーム数がかなり増えます。カメラ復元を優先してQRを大きめにしているため、1 MiB以下限定です。', generate:'動くQRを作る', cancel:'キャンセル', videoReady:'Animated QRを作成しました', downloadVideo:'WebPを保存', fullscreenQr:'QRを全画面表示', testRestore:'このWebPを復元テスト', cameraTitle:'画面のQRをカメラで読む', cameraBody:'別の端末に動くQRを表示し、カメラを開始します。', startCamera:'カメラを開始', stopCamera:'カメラを停止', cameraAlign:'QR全体を枠に合わせてください', exposureLabel:'露出補正', exposureHint:'画面が白く光る場合は、左へ動かすと白飛びを抑えられます。', videoDropTitle:'WebPファイルを選ぶ', videoDropBody:'またはここへドロップ · .webp', replaceVideo:'別のWebP', scanSpeedLabel:'解析速度', scanReliable:'確実 · 1×', scanFast:'高速 · 2×', scanTurbo:'ターボ · 3×', decodeModeBody:'Animated WebPのフレームを表示時間を待たずに直接解析します。', startScan:'WebPから復元する', stopScan:'停止', resetRestore:'復元状態をリセット', acceptedLabel:'取得済み', missingLabel:'不足', invalidLabel:'破損フレーム', passLabel:'解析回数', restoreReady:'元のファイルを復元しました', downloadRestored:'元のファイルを保存', downloadReceipt:'検証記録を保存', receiptPrivacy:'検証記録にはファイル名・サイズ・SHA-256が含まれ、ファイルを特定できる場合があります。共有前に内容を確認してください。', savedReceipt:'検証記録を保存しました。', helpReceipt:'復元に成功したら「検証記録を保存」でJSONを保存できます。元ファイルのデータは含まず、ファイル名・サイズ・完全なSHA-256と転送情報を記録します。ファイルを特定できる場合があるため、共有前に確認してください。チェックサム一致は暗号化・認証・署名付き証明書ではありません。リセットや別のWebPへの切り替えで現在の結果は消去され、再検証が必要です。', previewUnavailable:'プレビューを表示できません', generatedPreviewFallbackBody:'WebPは生成済みです。保存や復元テストはそのまま利用できます。', restorePreviewFallbackBody:'画像表示に対応していない場合でも、WebPの直接解析はそのまま利用できます。',
+          helpCreateTitle:'動くQRを作る', helpCreate1:'「QRを作る」で1 MiB以下のファイルを選びます。カメラ復元しやすいよう、上限自体を1 MiBにしています。', helpCreate2:'通常は「カメラ優先：1個」「6 fps」がおすすめです。1枚のQRを大きく粗くして、画面撮影で読み取りやすくしています。', helpCreate3:'完成したAnimated WebPを保存します。', helpRestoreTitle:'Animated QRから復元', helpRestore1:'別端末でAnimated QRを表示して「カメラを開始」を押し、QR全体を枠に合わせます。WebPファイルを直接選んで解析することもできます。', helpRestore2:'カメラ読み取りではデータQRをメタデータより先に拾っても仮保存します。メタデータQRも約2秒ごとに再表示されるため、先頭を待つ必要はありません。', helpRestore3:'すべて揃うとSHA-256で検証し、一致した場合だけ元ファイルを保存できます。', helpPrivacyTitle:'プライバシー', helpPrivacyBody:'ファイル、WebP、解析結果はこのブラウザー内だけで処理されます。このアプリは実行時にネットワーク接続しません。', helpNotesTitle:'注意事項', helpNoteEncryption:'生成したAnimated WebPには元ファイルのデータが入っています。暗号化はしていないため、WebPを持つ人は元ファイルを復元できます。', helpNoteSize:'QRを読み取りやすくするため、1 MiB以下の小さなファイル専用です。Animated WebPは元ファイルよりかなり大きくなる場合があります。', helpNoteCodec:'出力はAnimated WebPです。カメラ復元では別端末に表示して読み取れます。WebPファイルを直接解析する場合はImageDecoder対応ブラウザーが必要です。', helpNoteDrops:'QRの読み取りに失敗したフレームがあっても、同じWebPを再解析すると不足分だけ補完できます。', helpOffline:'CRC32で各データブロックを、SHA-256で復元ファイル全体を検証します。ただし欠落訂正や暗号化を行うツールではありません。',
           confirmTitle:'確認', confirmReplace:'現在の生成結果を破棄して別のファイルを選びますか？', confirmResetRestore:'取得済みの復元データをすべて消去しますか？', continueAction:'続ける', resetAction:'リセットする',
           fileTooLarge:'ファイルが大きすぎます。1 MiB以下にしてください。', unsupportedWebP:'このブラウザーではWebP画像を生成できません。別のブラウザーでお試しください。', unsupportedDecoder:'このブラウザーではAnimated WebPのフレーム解析に対応していません。', unsupportedDecoderBody:'Chrome / EdgeなどImageDecoder対応ブラウザーで復元してください。', webpOnly:'Animated WebP（.webp）を選択してください。', dependencyError:'内包ライブラリを読み込めませんでした。ビルドされたHTMLを開いているか確認してください。', readyToGenerate:'生成準備完了', hashing:'ファイルを検証しています…', compressing:'転送量を最適化しています…', recording:'QRフレームを生成しています', finalizing:'Animated WebPを仕上げています…', generationCancelled:'Animated WebP生成をキャンセルしました。', generationFailed:'Animated WebP生成に失敗しました。', noSource:'先にファイルを選択してください。',
           cameraPreparing:'カメラを準備しています…', cameraSearching:'Animated QRを読み取っています…', cameraPrecollecting:'データを先に取得中 · メタデータ待ち', cameraCollecting:'カメラでデータブロックを取得しています', cameraMissing:'カメラが見つかりません。', cameraMissingHelp:'カメラを接続してやり直すか、保存したWebPを選んでください。',
@@ -670,9 +714,9 @@
           compareReadError:"The comparison could not finish on this device. Select the files again and retry.",
           helpCompare:"To check a file later, open Restore from Animated QR, then Compare a saved file. Select the receipt JSON and the file and choose Compare. Renaming the file does not affect the check. Selections and results are not saved.",
           helpCameraFallback:'If no camera is found or access is blocked, choose the saved WebP instead. Direct analysis requires a browser with ImageDecoder support.',
-          introTitle:'Make an animated QR from a file', introBody:'Save it as a WebP, then scan it with another device’s camera or open the WebP to restore the file.', createHint:'Show the animation fullscreen before scanning it from another device.',
-          animatedPreviewLabel:'Animation to save', stillPreviewLabel:'Last frame (still image)', modeLabel:'Task', appInfoTitle:'App info', versionLabel:'Version', licenseLabel:'License', buildLabel:'Built', helpTitle:'How to use & notes', close:'Close', localBadge:'Fully local processing',
-          createTab:'Create Animated QR', restoreTab:'Restore from Animated QR', sourceDropTitle:'Choose a file', sourceDropBody:'or drop it here · up to 1 MiB', replaceFile:'Choose another file', layoutLabel:'Transport mode', fastMode:'Faster · 4 QR / frame', compatMode:'Camera-first · 1 QR / frame', fpsLabel:'Frame rate', chunksLabel:'Data blocks', framesLabel:'Data frames', durationLabel:'Estimated time', outputLabel:'Est. WebP size', largeSourceWarning:'Over 512 KiB, the frame count grows quickly. To keep QR codes easier to scan, this tool is limited to 1 MiB.', generate:'Generate Animated WebP', cancel:'Cancel', videoReady:'Animated QR created', downloadVideo:'Save WebP', fullscreenQr:'Show QR fullscreen', testRestore:'Test restore this WebP', cameraTitle:'Scan with camera', cameraBody:'Fit the entire QR on the other screen inside the camera guide.', startCamera:'Start camera', stopCamera:'Stop camera', cameraAlign:'Fit the whole QR inside the guide', exposureLabel:'Exposure', exposureHint:'If the screen blooms or washes out, move this left to reduce overexposure.', orWebp:'Or use a saved WebP (no camera needed)', videoDropTitle:'Choose an Animated WebP', videoDropBody:'or drop it here · .webp', replaceVideo:'Choose another WebP', scanSpeedLabel:'Scan speed', scanReliable:'Reliable · 1×', scanFast:'Fast · 2×', scanTurbo:'Turbo · 3×', decodeModeBody:'Frames are decoded directly without waiting for animation playback.', startScan:'Analyze WebP', stopScan:'Stop', resetRestore:'Reset restore state', acceptedLabel:'Accepted', missingLabel:'Missing', invalidLabel:'Invalid frames', passLabel:'Scan passes', restoreReady:'Original file restored', downloadRestored:'Save original file', downloadReceipt:'Save verification receipt', receiptPrivacy:'The receipt includes the filename, size and SHA-256, which may identify the file. Review it before sharing.', savedReceipt:'Verification receipt saved.', helpReceipt:'After a successful restore, save a JSON verification receipt with the output filename, size, complete SHA-256 and compact transport details. It contains no file contents, but the metadata may identify the file: review it before sharing. A matching checksum is not encryption, authentication or a signed certificate. Resetting or choosing another WebP clears the current result and requires verification again.', previewUnavailable:'Preview unavailable', generatedPreviewFallbackBody:'The WebP was generated successfully. Saving and restore testing are still available.', restorePreviewFallbackBody:'Even if the image preview is unavailable, direct WebP analysis can still be used.',
+          createHint:'Choose the original file to make an animated QR (WebP).', webpMethodTitle:'Restore from a saved WebP', webpMethodBody:'If you have a WebP made with Optical File, no camera is needed.', licenseTextTitle:'Full license text', thirdPartyTitle:'Libraries',
+          animatedPreviewLabel:'Animation to save', stillPreviewLabel:'Last frame (still image)', modeLabel:'Task', appInfoTitle:'About this app', versionLabel:'Version', licenseLabel:'License', buildLabel:'Built at', helpTitle:'How to use & notes', close:'Close', localBadge:'Fully local processing',
+          createTab:'Create Animated QR', restoreTab:'Restore from Animated QR', sourceDropTitle:'Choose original file', sourceDropBody:'or drop it here · up to 1 MiB', replaceFile:'Choose another file', layoutLabel:'Transport mode', fastMode:'Faster · 4 QR / frame', compatMode:'Camera-first · 1 QR / frame', fpsLabel:'Frame rate', chunksLabel:'Data blocks', framesLabel:'Data frames', durationLabel:'Estimated time', outputLabel:'Est. WebP size', largeSourceWarning:'Over 512 KiB, the frame count grows quickly. To keep QR codes easier to scan, this tool is limited to 1 MiB.', generate:'Make animated QR', cancel:'Cancel', videoReady:'Animated QR created', downloadVideo:'Save WebP', fullscreenQr:'Show QR fullscreen', testRestore:'Test restore this WebP', cameraTitle:'Scan a QR on another screen', cameraBody:'Show the animated QR on another device, then start the camera here.', startCamera:'Start camera', stopCamera:'Stop camera', cameraAlign:'Fit the whole QR inside the guide', exposureLabel:'Exposure', exposureHint:'If the screen blooms or washes out, move this left to reduce overexposure.', videoDropTitle:'Choose WebP file', videoDropBody:'or drop it here · .webp', replaceVideo:'Choose another WebP', scanSpeedLabel:'Scan speed', scanReliable:'Reliable · 1×', scanFast:'Fast · 2×', scanTurbo:'Turbo · 3×', decodeModeBody:'Frames are decoded directly without waiting for animation playback.', startScan:'Restore from WebP', stopScan:'Stop', resetRestore:'Reset restore state', acceptedLabel:'Accepted', missingLabel:'Missing', invalidLabel:'Invalid frames', passLabel:'Scan passes', restoreReady:'Original file restored', downloadRestored:'Save original file', downloadReceipt:'Save verification receipt', receiptPrivacy:'The receipt includes the filename, size and SHA-256, which may identify the file. Review it before sharing.', savedReceipt:'Verification receipt saved.', helpReceipt:'After a successful restore, save a JSON verification receipt with the output filename, size, complete SHA-256 and compact transport details. It contains no file contents, but the metadata may identify the file: review it before sharing. A matching checksum is not encryption, authentication or a signed certificate. Resetting or choosing another WebP clears the current result and requires verification again.', previewUnavailable:'Preview unavailable', generatedPreviewFallbackBody:'The WebP was generated successfully. Saving and restore testing are still available.', restorePreviewFallbackBody:'Even if the image preview is unavailable, direct WebP analysis can still be used.',
           helpCreateTitle:'Create Animated QR', helpCreate1:'Choose a file up to 1 MiB. The hard limit is 1 MiB so the QR codes stay easier to scan with a camera.', helpCreate2:'For camera restore, use “Camera-first · 1 QR / frame” at 6 fps. A single larger, lower-density QR is much easier to scan from another screen.', helpCreate3:'Save the completed Animated WebP.', helpRestoreTitle:'Restore from Animated QR', helpRestore1:'On another device, display the Animated QR, start the camera, and align the whole QR carrier with the guide. You can also select the WebP file directly.', helpRestore2:'Camera restore keeps valid data blocks even before metadata is seen. Metadata is repeated about every two seconds, so you do not need to wait for the animation to loop back to the start.', helpRestore3:'When all chunks are present, SHA-256 is checked and the file can be saved only after a match.', helpPrivacyTitle:'Privacy', helpPrivacyBody:'Files, WebP images, and decoded data are processed only inside this browser. The app makes no runtime network connection.', helpNotesTitle:'Notes', helpNoteEncryption:'The generated Animated WebP contains the source data. It is not encrypted, so anyone with the WebP can reconstruct the file.', helpNoteSize:'The Animated WebP can be much larger than the source. This tool is intended for small files.', helpNoteCodec:'The output format is Animated WebP. Camera restore scans it from another device. Direct WebP file analysis requires ImageDecoder support.', helpNoteDrops:'If a QR frame is missed, scan the same WebP again to fill only the missing blocks.', helpOffline:'CRC32 checks each data block and SHA-256 verifies the final file. This is not an erasure-correction or encryption tool.',
           confirmTitle:'Confirm', confirmReplace:'Discard the current generated result and choose another source file?', confirmResetRestore:'Delete all chunks collected for the current restore session?', continueAction:'Continue', resetAction:'Reset',
           fileTooLarge:'The file is too large. Please keep it at 1 MiB or below.', unsupportedWebP:'This browser cannot encode WebP images.', unsupportedDecoder:'Animated WebP frame decoding is not supported in this browser.', unsupportedDecoderBody:'Use a browser with ImageDecoder support such as Chrome or Edge.', webpOnly:'Choose an Animated WebP (.webp) file.', dependencyError:'The embedded libraries could not be loaded. Make sure you opened the built HTML.', readyToGenerate:'Ready to generate', hashing:'Verifying the source file…', compressing:'Optimizing transfer size…', recording:'Generating QR frames', finalizing:'Finalizing Animated WebP…', generationCancelled:'Animated WebP generation cancelled.', generationFailed:'Animated WebP generation failed.', noSource:'Choose a source file first.',
@@ -1570,10 +1614,19 @@
 
       attachPreviewHandlers('generated');
       attachPreviewHandlers('restore');
-      $('#footerVersion').textContent = $('#helpVersion').textContent = `v${APP_CONFIG.version}`;
+      $('#footerVersion').textContent = `v${APP_CONFIG.version}`;
+      $('#helpVersion').textContent = APP_CONFIG.version;
       const built = $('#helpBuildUtc');
       built.dateTime = BUILD_MANIFEST.generatedAtUtc;
-      built.textContent = BUILD_MANIFEST.generatedAtUtc.slice(0,19).replace('T',' ') + ' UTC';
+      built.textContent = BUILD_MANIFEST.generatedAtUtc.slice(0,16).replace('T',' ') + ' UTC';
+      for (const dep of BUILD_MANIFEST.dependencies) {
+        const row = document.createElement('div'), name = document.createElement('dt'), value = document.createElement('dd');
+        row.className = 'about-row';
+        name.textContent = dep.package;
+        value.textContent = [dep.version, dep.license].join(' · ');
+        row.append(name, value);
+        $('#aboutLibraries').append(row);
+      }
       $('#createTab').addEventListener('click',() => setMode('create')); $('#restoreTab').addEventListener('click',() => setMode('restore'));
       const modeTabs = [$('#createTab'), $('#restoreTab')];
       modeTabs.forEach((tab, index) => tab.addEventListener('keydown', event => {
@@ -1584,7 +1637,7 @@
         modeTabs[target].focus();
       }));
       $('#languageButton').addEventListener('click',() => { language = language === 'ja' ? 'en' : 'ja'; writeStorage(`${APP_CONFIG.slug}:language`,language); applyLanguage(); });
-      const helpDialog = $('#helpDialog'); $('#helpButton').addEventListener('click',() => helpDialog.showModal()); $('#closeHelpButton').addEventListener('click',() => helpDialog.close()); helpDialog.addEventListener('click',event => { const r=helpDialog.getBoundingClientRect(); if (event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom) helpDialog.close(); });
+      const helpDialog = $('#helpDialog'); $('#helpButton').addEventListener('click',() => helpDialog.showModal()); $('#closeHelpButton').addEventListener('click',() => helpDialog.close()); helpDialog.addEventListener('click',event => { if (event.target !== helpDialog) return; const r=helpDialog.getBoundingClientRect(); if (event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom) helpDialog.close(); });
       makeDropZone($('#sourceDropZone'), $('#sourceFileCard'), $('#sourceInput'), $('#replaceSourceButton'), selectSource);
       makeDropZone($('#videoDropZone'), $('#videoFileCard'), $('#videoInput'), $('#replaceVideoButton'), file => selectRestoreVideo(file));
       $('#replaceSourceButton').addEventListener('click',() => $('#sourceInput').click()); $('#replaceVideoButton').addEventListener('click',() => $('#videoInput').click());

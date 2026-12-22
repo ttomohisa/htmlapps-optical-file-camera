@@ -64,15 +64,14 @@ Optical File turns a small file into a QR animation saved as a WebP. On another 
 
 Start in **Create Animated QR** and choose or drop a file. The selected file and its estimates appear in place of the empty picker. Use **Restore from Animated QR** for either a camera or an existing WebP. With a keyboard, focus a tab, use ←/→ or Home/End to move, then Enter or Space to switch. Moving focus alone does not stop the camera.
 
-Use **?** for instructions, privacy notes, and **App info** (version, MIT license and the build’s UTC timestamp). Close Help with ×, Esc or the backdrop. **EN/JA** changes language without discarding the selected file. On desktop the footer also shows the version and repository link.
+Use **?** for instructions and privacy notes. At the bottom, expand **About this app** for the version, license, libraries and build time (UTC). Close Help with ×, Esc or the backdrop. **EN/JA** changes language without discarding the selected file. On desktop the footer also shows the version and repository link.
 
 ### Create an Animated QR
 
 1. Open **Create Animated QR**.
 2. Select a file up to **1 MiB**.
-3. Normally, keep **Camera-first · 1 QR / frame** and **6 fps**.
-4. Generate the Animated WebP.
-5. Save the `.webp` file or show the result fullscreen for another device to scan.
+3. Choose **Make animated QR**. The defaults (**Camera-first · 1 QR / frame**, **6 fps**) work for most situations; change them below the button if needed.
+4. Save the `.webp` file or show the result fullscreen for another device to scan.
 
 The app may gzip the source before QR encoding when compression produces a meaningful reduction. The reconstructed output is always verified against the SHA-256 hash of the original file.
 
@@ -94,7 +93,7 @@ The scanner can keep CRC-valid data blocks even before metadata is detected. Met
 
 1. Open **Restore from Animated QR**.
 2. Choose the generated `.webp` file.
-3. Start WebP analysis.
+3. Choose **Restore from WebP**.
 4. When all blocks are collected and SHA-256 matches, save the reconstructed file.
 
 Direct Animated WebP analysis uses the browser `ImageDecoder` API. If the current browser does not provide it, use camera restore or a compatible Chromium-based browser.

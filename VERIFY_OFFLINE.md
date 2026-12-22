@@ -21,7 +21,7 @@ For GitHub Pages, one initial request downloads the HTML. Clear the Network pane
 
 - On a camera-less device and with site camera access denied, click Start camera. Each outcome should have its own guidance next to the button, and WebP analysis should still be available in a compatible browser. If testing a pending grant programmatically, leave Restore before it resolves and confirm that the returned stream stops without activating the hidden preview.
 - Save a receipt and reconstructed file, then reload. Open Compare a saved file in Restore and choose those two files. Rename the file and verify it still matches; change one byte without changing size and verify a mismatch. Try malformed/unsupported receipts and clear or replace inputs while comparison is pending. Reload and confirm no choices or comparison result persist.
-- Repeat in Japanese and English. On mobile, verify the first screen explains both restore methods without opening Help.
+- Repeat in Japanese and English. On mobile, confirm Create shows its picker and primary action immediately. In Restore, check that the camera and saved-WebP paths are easy to distinguish. In Help, expand About this app and check that the version, license, UTC build time and full license remain accessible.
 
 ## Self-extracting variant
 

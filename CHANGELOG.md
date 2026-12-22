@@ -2,11 +2,11 @@
 
 ## 1.1.0
 
-- Explain the small-file to animated WebP flow in a compact introduction. Create/Restore keeps the local-processing shield; the selected file and estimates replace the empty picker.
+- Put the original-file picker and QR creation action first. Keep a short instruction beside the picker; separate the camera and saved-WebP restore paths.
 - Explain camera startup failures next to the camera control and point to WebP restore. Prevent delayed camera startup from attaching a stream after leaving Restore.
 - Compare a saved file with a version 1 verification receipt without restoring again. The check is local and does not authenticate the sender.
 - Give the picker and transfer options visible keyboard focus, add keyboard navigation to the tabs, and increase touch targets without changing the QR formats, limits or receipt schema.
-- Move version, license and the actual UTC build time to Help. The desktop footer shows the version and source link; the compact mobile view omits the footer.
+- Use the shared Browser Kitty About this app disclosure in Help for version, license, libraries and actual UTC build time. The desktop footer shows the version and source link; the compact mobile view omits the footer.
 - Package both HTML variants, the ZIP and checksums for a version-increasing merge to main; Pages remains a separate deployment.
 
 ## 1.0.4 - 2026-10-11
