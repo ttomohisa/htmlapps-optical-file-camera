@@ -200,8 +200,10 @@ test('local-processing badge is accurate and Japanese fallback matches the trans
   assert.equal(vm.runInContext("t('localBadge')",h.context),'Fully local processing');
   assert.match(source,/connect-src 'none'/);
 });
-test('static header fallback matches the configured patch and localized target action',()=>{
-  assert.match(source,new RegExp(`id="versionBadge">v${config.version.replaceAll('.','\\.')}</span>`));
+test('header omits the version; Help exposes release metadata and the language action is localized',()=>{
+  const header=source.match(/<header\b[^>]*>[\s\S]*?<\/header>/)[0];
+  assert.doesNotMatch(header,/versionBadge|v\d+\.\d+\.\d+/);
+  for(const id of ['helpVersion','helpBuildUtc','footerVersion']) assert.ok(source.includes('id="'+id+'"'),id);
   const h=headerHarness('ja');
   assert.equal(h.$('#languageButton').attrs['aria-label'],'英語に切り替え');
   assert.match(source,/<button[^>]*id="languageButton"[^>]*title="英語に切り替え"[^>]*>EN<\/button>/);

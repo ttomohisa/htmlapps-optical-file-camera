@@ -58,9 +58,11 @@ Python, Node.js, and a local web server are not required. The builder uses Windo
 
 ## Usage
 
-### Help and confirmation dialogs
+### Finding your way around
 
-Opening Help or a confirmation stops background-page scrolling until all dialogs close. Scroll inside Help to read the full text, then use Close, Esc, or the backdrop to dismiss it and return to the page.
+Start in **Create Animated QR** and choose or drop a file. The selected file and its estimates appear in place of the empty picker. Use **Restore from Animated QR** for either a camera or an existing WebP. With a keyboard, focus a tab, use ←/→ or Home/End to move, then Enter or Space to switch. Moving focus alone does not stop the camera.
+
+Use **?** for instructions, privacy notes, and **App info** (version, MIT license and the build’s UTC timestamp). Close Help with ×, Esc or the backdrop. **EN/JA** changes language without discarding the selected file. On desktop the footer also shows the version and repository link.
 
 ### Create an Animated QR
 
@@ -112,6 +114,10 @@ Screen-to-camera QR transfer is affected by display brightness, reflections, foc
 - Keep the animation visible through multiple loops if some blocks are missed
 
 The app intentionally limits the source file to **1 MiB** so QR density can remain practical for camera scanning.
+
+## Release downloads
+
+A version-increasing merge to `main` triggers release validation and packaging. After successful checks, the release workflow tags that merge commit and publishes the readable HTML, self-extracting HTML, full ZIP and `SHA256SUMS.txt`. It does not retarget an existing tag or replace a published release. Opening a PR only prepares the change; GitHub Pages deploys separately.
 
 ## Publish with GitHub Pages
 

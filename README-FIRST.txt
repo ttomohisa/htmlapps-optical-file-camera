@@ -1,12 +1,12 @@
-Single HTML App Template
-========================
+Optical File — Browser Kitty
+==========================
 
-1. Read README.ja.md.
-2. Rewrite APP_SPEC.md for the new application.
-3. Update app.config.json.
-4. Inspect components/ and reuse generic UI snippets where they fit. Prefer components/confirm-dialog.html over window.confirm() for meaningful destructive actions, and components/mobile-bottom-bar.html for persistent smartphone navigation/actions.
-5. Give the repository to the coding LLM and tell it to read AGENTS.md first.
-6. Run build-standalone.bat on Windows.
-7. Open dist\index.html and dist\index.self-extract.html directly and test both with the network disabled.
+Unzip this download first. Open the readable HTML in a current browser; the
+self-extracting HTML is a smaller alternative with the same app. See README.md
+for usage and limits. No installation or account is required. For camera use,
+prefer the HTTPS GitHub Pages demo if your browser restricts local files.
 
-Do not edit either generated HTML in dist\ manually.
+ZIPを展開して、通常版HTMLをブラウザーで開いてください。自己展開版HTMLも同じ
+アプリです。インストールや登録は不要です。操作と注意事項は README.ja.md を
+参照してください。ローカルファイルでカメラが使えない場合は、HTTPSの
+GitHub Pages版をお使いください。

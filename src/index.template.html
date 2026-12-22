@@ -53,64 +53,62 @@
     .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 auto; border-radius:25%; background:transparent; color: #fff; box-shadow: var(--shadow-sm); }
     .brand-mark svg { width:100%; height:100%; display: block; }
     .brand-copy { min-width: 0; }
-    .brand-name { margin: 0; font-size: 17px; line-height: 1.2; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .version-badge { display: inline-flex; align-items: center; margin-left: 7px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--surface-muted); font-size: 11px; font-weight: 650; vertical-align: 2px; }
-    .brand-meta { margin: 2px 0 0; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .header-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
-    .language-button,.header-icon-button { padding: 5px 1px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+    .brand-name { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.25; letter-spacing: .01em; }
+    .header-actions { margin-left: auto; flex-shrink: 0; display: flex; align-items: center; gap: 4px; }
+    .language-button,.header-icon-button { min-width: 44px; min-height: 44px; padding: 4px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
     .language-button { font-size: 12px; font-weight: 750; letter-spacing: .02em; }
     .language-button:hover,.header-icon-button:hover { color: var(--text); }
     .header-icon-button { display: inline-grid; place-items: center; }
     .header-icon-button svg { width: 20px; height: 20px; display: block; }
-    .main { width: min(1100px,100%); margin: 0 auto; padding: 22px clamp(14px,2.8vw,30px) 54px; }
-    .page-intro { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 0 2px 16px; }
-    .page-intro h1 { margin: 0; font-size: clamp(22px,3vw,29px); line-height: 1.28; letter-spacing: -.03em; }
-    .page-intro p { margin: 6px 0 0; max-width: 730px; color: var(--muted); font-size: 13px; }
+    .main { width: min(1100px,100%); margin: 0 auto; padding: 18px clamp(14px,2.8vw,30px) 32px; }
+    .work-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .local-badge { display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; margin-top: 3px; padding: 7px 0; border: 0; border-radius: 0; color: var(--accent); background: transparent; font-size: 12px; font-weight: 500; white-space: nowrap; }
     .local-badge svg { width: 15px; height: 15px; }
-    .mode-switch { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; margin: 0 0 16px; padding: 4px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-muted); }
-    .mode-tab { min-height: 46px; padding: 9px 12px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-weight: 760; cursor: pointer; }
-    .mode-tab[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
-    .panel { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-sm); }
+    .mode-switch { display: flex; flex-wrap: wrap; gap: 2px; }
+    .mode-tab { min-height: 46px; padding: 8px 16px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font-size: 15px; font-weight: 660; cursor: pointer; }
+    .mode-tab[aria-selected="true"] { border-bottom-color: var(--accent); color: var(--accent); }
+    .mode-tab:hover { color: var(--accent); }
+    .panel { padding: clamp(18px,3vw,30px); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
     .panel[hidden] { display: none; }
-    .panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-bottom: 16px; }
-    .panel-head h2 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
-    .panel-head p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
-    .drop-zone { position: relative; display: grid; place-items: center; min-height: 190px; padding: 28px 18px; border: 1.5px dashed var(--line-strong); border-radius: 14px; background: #fbfbf9; text-align: center; cursor: pointer; transition: border-color .16s ease,background .16s ease,transform .16s ease; }
+    .drop-zone { position: relative; display: grid; place-items: center; min-height: 148px; padding: 20px 16px; border: 1.5px dashed #9aa8a0; border-radius: 9px; background: #f8faf8; text-align: center; cursor: pointer; transition: border-color .16s ease,background .16s ease,box-shadow .16s ease; }
     .drop-zone:hover,.drop-zone.dragover { border-color: var(--accent); background: var(--accent-soft); }
-    .drop-zone.dragover { transform: scale(.996); }
+    .drop-zone.dragover { border-color: var(--accent); border-style: solid; box-shadow: inset 0 0 0 2px var(--accent); }
+    .drop-zone[hidden],.estimate[hidden] { display: none; }
+    .drop-zone:focus-within,.choice input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
     .drop-zone input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-    .drop-icon { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 auto 10px; border-radius: 14px; background: var(--surface-muted); color: var(--accent); }
+    .drop-icon { display: grid; place-items: center; width: 36px; height: 36px; margin: 0 auto 5px; color: var(--accent); }
+    .dialog-close:hover { background: var(--surface-hover); }
     .drop-icon svg { width: 24px; height: 24px; }
-    .drop-title { margin: 0; font-size: 15px; font-weight: 780; }
-    .drop-body { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
-    .file-card { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 14px; align-items: center; padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-muted); }
+    .drop-title { display: inline-block; padding: 4px 12px; border: 1px solid #8aa59a; border-radius: 6px; background: var(--surface); color: var(--accent); font-size: 15px; font-weight: 700; }
+    .drop-body { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
+    .file-card { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 8px; background: var(--surface-muted); }
+    .file-card.dragover { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
     .file-card[hidden] { display: none; }
     .file-main { min-width: 0; display: flex; align-items: center; gap: 11px; }
     .file-icon { display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 auto; border-radius: 10px; background: var(--surface); color: var(--accent); }
     .file-icon svg { width: 20px; height: 20px; }
     .file-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 760; }
-    .file-meta { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
-    .icon-button { display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; }
-    .dialog-close { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 9px; background: transparent; cursor: pointer; }
+    .file-meta { display: block; margin-top: 2px; color: var(--muted); overflow-wrap: anywhere; font-size: 12px; }
+    .icon-button { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; }
+    .dialog-close { display: grid; flex-shrink: 0; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
     .dialog-close svg { width: 18px; height: 18px; }
     .icon-button:hover { border-color: var(--line-strong); background: var(--surface-hover); }
     .icon-button svg { width: 18px; height: 18px; }
-    .settings { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 14px; }
-    .setting { padding: 14px; border: 1px solid var(--line); border-radius: 13px; }
-    .setting-label { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 760; }
+    .settings { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(125px,1fr); gap: 16px 24px; margin: 20px 0 0; }
+    .setting { min-width: 0; padding: 0; border: 0; margin: 0; }
+    .setting-label { display: block; padding: 0; margin-bottom: 8px; font-size: 13px; font-weight: 650; }
     .choice-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
     .choice { position: relative; }
     .choice input { position: absolute; opacity: 0; pointer-events: none; }
-    .choice span { display: flex; min-height: 44px; align-items: center; justify-content: center; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 720; cursor: pointer; text-align: center; }
+    .choice span { display: flex; min-height: 44px; align-items: center; justify-content: center; padding: 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 620; cursor: pointer; text-align: center; }
     .choice input:checked + span { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
     .select { width: 100%; min-height: 44px; padding: 8px 34px 8px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); }
-    .estimate { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 7px; margin-top: 14px; }
-    .metric { padding: 10px; border-radius: 11px; background: var(--surface-muted); text-align: center; }
-    .metric strong { display: block; font-size: 15px; line-height: 1.2; }
-    .metric span { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .estimate { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin-top: 20px; padding-block: 12px; border-block: 1px solid var(--line); gap: 12px; }
+    .metric { min-width: 0; text-align: start; }
+    .metric strong { display: block; font-size: 16px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+    .metric span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
     .action-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
-    .button { min-height: 42px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-weight: 740; cursor: pointer; }
+    .button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-weight: 690; cursor: pointer; }
     .button:hover:not(:disabled) { border-color: var(--line-strong); background: var(--surface-hover); }
     .button.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
     .button.primary:hover:not(:disabled) { border-color: var(--accent-hover); background: var(--accent-hover); }
@@ -136,14 +134,14 @@
     .result p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
     .preview-wrap { display: grid; grid-template-columns: minmax(0,1fr) minmax(240px,.7fr); gap: 14px; margin-top: 14px; }
     .video-card,.qr-card { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 13px; background: #fbfbf9; }
-    .video-card { display: grid; place-items: center; overflow: hidden; }
+    .video-card,.qr-card { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; overflow: hidden; }
+    .preview-wrap figcaption { align-self: flex-start; font-size: 12px; font-weight: 650; color: var(--muted); }
     .video-card video, .video-card img { width: min(100%, 900px); height: auto; aspect-ratio: 1 / 1; object-fit: contain; border-radius: 9px; background: #fff; display: block; }
     .video-card img[hidden], .restore-video img[hidden] { display: none; }
-    .qr-card { display: grid; place-items: center; }
     .qr-card canvas { width: min(100%,360px); height: auto; aspect-ratio: 1; border-radius: 8px; background: white; box-shadow: inset 0 0 0 1px var(--line); }
-    .camera-card { margin-top: 2px; padding: 15px; border: 1px solid color-mix(in srgb,var(--accent) 24%,var(--line)); border-radius: 14px; background: var(--accent-soft); }
-    .camera-card h3 { margin: 0; font-size: 14px; }
-    .camera-card p { margin: 4px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .camera-card { margin-top: 0; }
+    .camera-card h2 { margin: 0; font-size: 17px; }
+    .camera-card p { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
     .camera-stage { position: relative; width: min(100%, 620px); aspect-ratio: 1 / 1; margin: 13px auto 0; overflow: hidden; border-radius: 14px; background: #111; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
     .camera-stage[hidden] { display: none; }
     .camera-stage video { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -161,7 +159,7 @@
     .camera-tuning-value { min-width: 38px; text-align: right; font-size: 11px; font-variant-numeric: tabular-nums; }
     .camera-tuning-note { margin: 6px 0 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
 
-    .restore-divider { display: flex; align-items: center; gap: 10px; margin: 18px 0; color: var(--muted); font-size: 10px; font-weight: 700; }
+    .restore-divider { display: flex; align-items: center; gap: 12px; margin: 22px 0 14px; color: var(--muted); font-size: 13px; font-weight: 650; }
     .restore-divider::before,.restore-divider::after { content: ''; height: 1px; flex: 1; background: var(--line); }
     .restore-video { margin-top: 14px; display: grid; place-items: center; overflow: hidden; }
     .restore-video[hidden] { display: none; }
@@ -176,13 +174,14 @@
     .restore-stat { padding: 9px; border-radius: 10px; background: var(--surface-muted); text-align: center; }
     .restore-stat strong { display: block; font-size: 14px; }
     .restore-stat span { display: block; color: var(--muted); font-size: 9px; margin-top: 2px; }
-    .technical { margin-top: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
-    .technical summary { cursor: pointer; padding: 13px 14px; font-size: 12px; font-weight: 740; }
-    .tech-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; padding: 0 14px 14px; }
-    .tech-item { padding: 10px; border-radius: 9px; background: var(--surface-muted); }
-    .tech-item span { display: block; color: var(--muted); font-size: 9px; }
-    .tech-item strong { display: block; margin-top: 2px; overflow-wrap: anywhere; font-size: 11px; }
-    footer { width: min(1100px,100%); margin: 0 auto; padding: 0 clamp(14px,2.8vw,30px) 34px; color: var(--muted); font-size: 12px; text-align: left; }
+    footer { width: min(1100px,100%); margin: auto; padding: 0 clamp(14px,2.8vw,30px) 28px; color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .footer-inner a { color: inherit; text-underline-offset: 3px; }
+    .app-info { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 6px 0 0; font-size: 13px; }
+    .app-info dt { color: var(--muted); }
+    .app-info dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    .app-info time { white-space: normal; }
+    .result-head > div { min-width: 0; overflow-wrap: anywhere; }
     .toast { position: fixed; right: 18px; bottom: 18px; z-index: 50; max-width: min(380px,calc(100vw - 36px)); padding: 11px 14px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); box-shadow: var(--shadow-md); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .18s ease,transform .18s ease; }
     .toast.show { opacity: 1; transform: translateY(0); }
     html:has(dialog[open]), body:has(dialog[open]) { overflow: hidden; }
@@ -211,29 +210,29 @@
     .app-confirm-button { min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); font: inherit; font-size: 12px; font-weight: 760; cursor: pointer; }
     .app-confirm-button.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
     .app-confirm-button.danger { border-color: var(--danger); background: var(--danger); color: #fff; }
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    /* Keep the live completion message available; the result heading already shows it. */
+    #createPanel:has(#createResult:not([hidden])) #generateStatus,.sr-only { margin: 0; padding: 0; border: 0; position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     @media (max-width: 760px) {
-      .page-intro { flex-direction: column; gap: 10px; }
-      .local-badge { align-self: flex-start; }
       .preview-wrap { grid-template-columns: 1fr; }
       .restore-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .estimate { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      .tech-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 540px) {
       :root { --header-height: 58px; }
       .header-inner { padding-block: 8px; }
       .brand-mark { width: 34px; height: 34px; border-radius:25%; }
       .brand-name { font-size: 15px; }
-      .brand-meta { display: none; }
-      .main { padding-top: 17px; }
-      .panel { padding: 14px; border-radius: 14px; }
-      .panel-head { flex-direction: column; }
-      .drop-zone { min-height: 170px; }
+      .main { padding-top: 8px; }
+      .work-head { flex-direction: column-reverse; align-items: stretch; gap: 0; margin-bottom: 8px; }
+      .local-badge { align-self: flex-end; padding-block: 3px; font-size: 11px; }
+      .mode-switch { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .mode-tab { min-height: 44px; padding: 7px 3px; font-size: 14px; }
+      .panel { padding: 14px; border-radius: 10px; }
+      .drop-zone { min-height: 122px; }
       .settings { grid-template-columns: 1fr; }
-      .estimate { gap: 5px; }
-      .metric { padding-inline: 6px; }
-      .metric strong { font-size: 13px; }
+      .estimate { gap: 12px; }
+      .metric { padding: 0; }
+      .metric strong { font-size: 15px; }
       .action-row .button { flex: 1 1 auto; }
       .file-card { grid-template-columns: minmax(0,1fr) auto; }
       #helpDialog { width: min(720px,calc(100% - 18px)); max-height: calc(100dvh - 18px); margin: auto; }
@@ -264,8 +263,7 @@
 </svg>
         </div>
         <div class="brand-copy">
-          <p class="brand-name"><span id="brandName">Optical File</span><span class="version-badge" id="versionBadge">v1.0.4</span></p>
-          <p class="brand-meta" data-i18n="brandMeta">ファイルをAnimated QRにする</p>
+          <h1 class="brand-name" id="brandName">Optical File</h1>
         </div>
       </div>
       <div class="header-actions">
@@ -278,31 +276,19 @@
   </header>
 
   <main class="main">
-    <section class="page-intro">
-      <div>
-        <h1 data-i18n="introTitle">ファイルを、動くQRにする。</h1>
-        <p data-i18n="lead">ファイルを連続QRへ変換してAnimated WebPとして保存。あとからそのWebPを読み込むだけで、元のファイルへ復元できます。</p>
+    <!-- APP:BEGIN Optical File application -->
+    <div class="work-head">
+      <div class="mode-switch" role="tablist" data-i18n-aria-label="modeLabel" aria-label="作業の切り替え">
+        <button class="mode-tab" id="createTab" role="tab" aria-selected="true" aria-controls="createPanel" type="button" data-i18n="createTab">Animated QRを作る</button>
+        <button class="mode-tab" id="restoreTab" role="tab" aria-selected="false" aria-controls="restorePanel" tabindex="-1" type="button" data-i18n="restoreTab">QRから復元</button>
       </div>
       <div class="local-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6z"/><path d="m9 12 2 2 4-5"/></svg>
         <span data-i18n="localBadge">完全ローカル処理</span>
       </div>
-    </section>
-
-    <!-- APP:BEGIN Optical File application -->
-    <div class="mode-switch" role="tablist" aria-label="Mode">
-      <button class="mode-tab" id="createTab" role="tab" aria-selected="true" aria-controls="createPanel" type="button" data-i18n="createTab">Animated QRを作る</button>
-      <button class="mode-tab" id="restoreTab" role="tab" aria-selected="false" aria-controls="restorePanel" type="button" data-i18n="restoreTab">Animated QRから復元</button>
     </div>
 
     <section class="panel" id="createPanel" role="tabpanel" aria-labelledby="createTab">
-      <div class="panel-head">
-        <div>
-          <h2 data-i18n="createTitle">Animated QRを作る</h2>
-          <p data-i18n="createBody">小さなファイルを連続QRへ変換し、1つのAnimated WebPとして保存します。</p>
-        </div>
-      </div>
-
       <label class="drop-zone" id="sourceDropZone">
         <input id="sourceInput" type="file">
         <span>
@@ -321,13 +307,13 @@
       </div>
 
       <div class="settings" id="createSettings">
-        <div class="setting">
-          <span class="setting-label" data-i18n="layoutLabel">転送方式</span>
+        <fieldset class="setting">
+          <legend class="setting-label" data-i18n="layoutLabel">1フレームのQR数</legend>
           <div class="choice-row">
-            <label class="choice"><input type="radio" name="tileMode" value="1" checked><span data-i18n="compatMode">カメラ優先 · 1 QR / frame</span></label>
-            <label class="choice"><input type="radio" name="tileMode" value="4"><span data-i18n="fastMode">速度優先 · 4 QR / frame</span></label>
+            <label class="choice"><input type="radio" name="tileMode" value="1" checked><span data-i18n="compatMode">カメラ優先：1個</span></label>
+            <label class="choice"><input type="radio" name="tileMode" value="4"><span data-i18n="fastMode">速度優先：4個</span></label>
           </div>
-        </div>
+        </fieldset>
         <label class="setting">
           <span class="setting-label" data-i18n="fpsLabel">フレームレート</span>
           <select class="select" id="fpsSelect">
@@ -340,7 +326,7 @@
         </label>
       </div>
 
-      <div class="estimate" aria-live="polite">
+      <div class="estimate" id="createEstimate" aria-live="polite" hidden>
         <div class="metric"><strong id="chunkEstimate">—</strong><span data-i18n="chunksLabel">データブロック</span></div>
         <div class="metric"><strong id="frameEstimate">—</strong><span data-i18n="framesLabel">データフレーム</span></div>
         <div class="metric"><strong id="durationEstimate">—</strong><span data-i18n="durationLabel">目安時間</span></div>
@@ -372,39 +358,25 @@
           <button class="button" id="sendToRestoreButton" type="button" data-i18n="testRestore">このWebPを復元テスト</button>
         </div>
         <div class="preview-wrap">
-          <div class="video-card">
+          <figure class="video-card">
+            <figcaption data-i18n="animatedPreviewLabel">保存するアニメーション</figcaption>
             <img id="generatedVideo" alt="Animated QR preview" hidden>
             <div class="preview-fallback" id="generatedPreviewFallback" hidden>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 15 3-3 2 2 3-4 3 5"/><path d="M8 9h.01"/></svg>
               <strong data-i18n="previewUnavailable">プレビューを表示できません</strong>
               <span data-i18n="generatedPreviewFallbackBody">WebPは生成済みです。保存や復元テストはそのまま利用できます。</span>
             </div>
-          </div>
-          <div class="qr-card"><canvas id="qrPreviewCanvas" width="540" height="540" aria-label="QR preview"></canvas></div>
+          </figure>
+          <figure class="qr-card"><figcaption data-i18n="stillPreviewLabel">最後のコマ（静止画）</figcaption><canvas id="qrPreviewCanvas" width="540" height="540" aria-hidden="true"></canvas></figure>
         </div>
       </div>
 
-      <details class="technical">
-        <summary data-i18n="technicalTitle">技術情報</summary>
-        <div class="tech-grid">
-          <div class="tech-item"><span>Protocol</span><strong>BKOF1 / BK2D / Animated WebP</strong></div>
-          <div class="tech-item"><span data-i18n="chunkCheck">チャンク検証</span><strong>CRC32</strong></div>
-          <div class="tech-item"><span data-i18n="fileCheck">ファイル検証</span><strong>SHA-256</strong></div>
-        </div>
-      </details>
     </section>
 
     <section class="panel" id="restorePanel" role="tabpanel" aria-labelledby="restoreTab" hidden>
-      <div class="panel-head">
-        <div>
-          <h2 data-i18n="restoreTitle">Animated QRから元のファイルを復元</h2>
-          <p data-i18n="restoreBody">別端末に表示したAnimated QRをカメラで読み取るか、WebPを直接読み込んで復元します。</p>
-        </div>
-      </div>
-
       <div class="camera-card">
-        <h3 data-i18n="cameraTitle">カメラで読み取る</h3>
-        <p data-i18n="cameraBody">別の端末でAnimated QRを表示し、QR全体が枠に入るようにカメラを向けてください。取得済みブロックは自動で蓄積します。</p>
+        <h2 data-i18n="cameraTitle">カメラで読み取る</h2>
+        <p data-i18n="cameraBody">別の端末に表示したQR全体を枠に合わせます。</p>
         <div class="action-row">
           <button class="button primary" id="startCameraButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2l1.2-2h5.6L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-i18n="startCamera">カメラを開始</span></button>
           <button class="button" id="stopCameraButton" type="button" hidden data-i18n="stopCamera">カメラを停止</button>
@@ -441,17 +413,6 @@
           <div style="min-width:0"><span class="file-name" id="videoFileName"></span><span class="file-meta" id="videoFileMeta"></span></div>
         </div>
         <button class="icon-button" id="replaceVideoButton" type="button" data-i18n-title="replaceVideo" data-i18n-aria-label="replaceVideo" title="別のWebP" aria-label="別のWebP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/></svg></button>
-      </div>
-
-      <div class="settings" id="restoreSettings">
-        <div class="setting">
-          <span class="setting-label" data-i18n="decodeModeLabel">解析方式</span>
-          <div style="color:var(--muted);font-size:11px" data-i18n="decodeModeBody">Animated WebPのフレームを再生待ちせず直接解析します。</div>
-        </div>
-        <div class="setting">
-          <span class="setting-label" data-i18n="rescanLabel">取りこぼしたとき</span>
-          <div style="color:var(--muted);font-size:11px" data-i18n="rescanBody">同じWebPをもう一度解析すると、不足分だけ追加取得します。</div>
-        </div>
       </div>
 
       <div class="action-row">
@@ -495,11 +456,11 @@
     <!-- APP:END -->
   </main>
 
-  <footer><span id="footerName">Optical File</span> · MIT License · <span data-i18n="footer">ファイルの変換はブラウザー内で完結</span></footer>
+  <footer><div class="footer-inner"><span><span id="footerVersion"></span> · MIT License</span><a href="https://github.com/ttomohisa/htmlapps-optical-file-camera" target="_blank" rel="noopener noreferrer">GitHub</a></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <dialog class="app-confirm-dialog" id="appConfirmDialog" aria-labelledby="appConfirmTitle">
-    <div class="app-confirm-header"><h2 class="app-confirm-title" id="appConfirmTitle">確認</h2><button class="dialog-close" id="appConfirmClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button></div>
+    <div class="app-confirm-header"><h2 class="app-confirm-title" id="appConfirmTitle">確認</h2><button class="dialog-close" id="appConfirmClose" type="button" data-i18n-aria-label="close" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button></div>
     <div class="app-confirm-body"><p class="app-confirm-message" id="appConfirmMessage"></p><div class="app-confirm-actions"><button class="app-confirm-button" id="appConfirmCancel" type="button">キャンセル</button><button class="app-confirm-button primary" id="appConfirmOk" type="button">実行する</button></div></div>
   </dialog>
 
@@ -508,7 +469,7 @@
     <div class="dialog-body">
       <!-- APP:HELP:BEGIN -->
       <h3 data-i18n="helpCreateTitle">Animated QRを作る</h3>
-      <ol><li data-i18n="helpCreate1">「Animated QRを作る」で1 MiB以下のファイルを選びます。カメラ復元しやすいよう、上限自体を1 MiBにしています。</li><li data-i18n="helpCreate2">通常は「カメラ優先・1 QR / frame」「6 fps」がおすすめです。1枚のQRを大きく粗くして、画面撮影で読み取りやすくしています。</li><li data-i18n="helpCreate3">完成したAnimated WebPを保存します。</li></ol>
+      <ol><li data-i18n="helpCreate1">「Animated QRを作る」で1 MiB以下のファイルを選びます。カメラ復元しやすいよう、上限自体を1 MiBにしています。</li><li data-i18n="helpCreate2">通常は「カメラ優先：1個」「6 fps」がおすすめです。1枚のQRを大きく粗くして、画面撮影で読み取りやすくしています。</li><li data-i18n="helpCreate3">完成したAnimated WebPを保存します。</li></ol>
       <h3 data-i18n="helpRestoreTitle">Animated QRから復元</h3>
       <ol><li data-i18n="helpRestore1">別端末でAnimated QRを表示して「カメラを開始」を押し、QR全体を枠に合わせます。WebPファイルを直接選んで解析することもできます。</li><li data-i18n="helpRestore2">カメラ読み取りではデータQRをメタデータより先に拾っても仮保存します。メタデータQRも約2秒ごとに再表示されるため、先頭を待つ必要はありません。</li><li data-i18n="helpRestore3">すべて揃うとSHA-256で検証し、一致した場合だけ元ファイルを保存できます。</li></ol>
       <p data-i18n="helpReceipt">復元に成功したら「検証記録を保存」でJSONを保存できます。元ファイルのデータは含まず、ファイル名・サイズ・完全なSHA-256と転送情報を記録します。ファイルを特定できる場合があるため、共有前に確認してください。チェックサム一致は暗号化・認証・署名付き証明書ではありません。リセットや別のWebPへの切り替えで現在の結果は消去され、再検証が必要です。</p>
@@ -516,7 +477,15 @@
       <p data-i18n="helpPrivacyBody">ファイル、WebP、解析結果はこのブラウザー内だけで処理されます。このアプリは実行時にネットワーク接続しません。</p>
       <h3 data-i18n="helpNotesTitle">注意事項</h3>
       <ul><li data-i18n="helpNoteEncryption">生成したAnimated WebPには元ファイルのデータが入っています。暗号化はしていないため、WebPを持つ人は元ファイルを復元できます。</li><li data-i18n="helpNoteSize">Animated WebPは元ファイルよりかなり大きくなる場合があります。小さなファイル向けです。</li><li data-i18n="helpNoteCodec">出力はAnimated WebPです。復元にはAnimated WebPのフレームデコードに対応したブラウザーが必要です。</li><li data-i18n="helpNoteDrops">QRの読み取りに失敗したフレームがあっても、同じWebPを再解析すると不足分だけ補完できます。</li></ul>
+      <p data-i18n="decodeModeBody">Animated WebPのフレームを再生待ちせず直接解析します。</p>
       <p class="dialog-note" data-i18n="helpOffline">CRC32で各データブロックを、SHA-256で復元ファイル全体を検証します。ただし欠落訂正や暗号化を行うツールではありません。</p>
+      <p><span data-i18n="formatLabel">形式</span>: BK3M / BK2D · Animated WebP</p>
+      <h3 data-i18n="appInfoTitle">アプリ情報</h3>
+      <dl class="app-info">
+        <dt data-i18n="versionLabel">バージョン</dt><dd id="helpVersion"></dd>
+        <dt data-i18n="licenseLabel">ライセンス</dt><dd>MIT</dd>
+        <dt data-i18n="buildLabel">ビルド日時</dt><dd><time id="helpBuildUtc"></time></dd>
+      </dl>
       <!-- APP:HELP:END -->
     </div>
   </dialog>
@@ -582,19 +551,17 @@
 
       const translations = {
         ja: {
-          brandMeta:'ファイルをAnimated QRにする', helpTitle:'使い方と注意事項', close:'閉じる', introTitle:'ファイルを、動くQRにする。', lead:'ファイルを連続QRへ変換してAnimated WebPとして保存。別端末のカメラで読み取るか、WebPを直接解析して元のファイルへ復元できます。', localBadge:'完全ローカル処理',
-          createTab:'Animated QRを作る', restoreTab:'Animated QRから復元', createTitle:'Animated QRを作る', createBody:'最大1 MiBのファイルを、画面撮影で読み取りやすい低輝度・低密度QRへ変換し、1つのAnimated WebPとして保存します。', sourceDropTitle:'ファイルを選択', sourceDropBody:'またはここへドロップ · 最大1 MiB', replaceFile:'別のファイル', layoutLabel:'転送方式', fastMode:'速度優先 · 4 QR / frame', compatMode:'カメラ優先 · 1 QR / frame', fpsLabel:'フレームレート', chunksLabel:'データブロック', framesLabel:'データフレーム', durationLabel:'目安時間', outputLabel:'WebPサイズ目安', largeSourceWarning:'512 KiBを超えるとフレーム数がかなり増えます。カメラ復元を優先してQRを大きめにしているため、1 MiB以下限定です。', generate:'Animated WebPを生成', cancel:'キャンセル', videoReady:'Animated QRを作成しました', downloadVideo:'WebPを保存', fullscreenQr:'QRを全画面表示', testRestore:'このWebPを復元テスト', technicalTitle:'技術情報', chunkCheck:'チャンク検証', fileCheck:'ファイル検証',
-          restoreTitle:'Animated QRから元のファイルを復元', restoreBody:'別端末に表示したAnimated QRをカメラで読み取るか、WebPを直接読み込んで復元します。', cameraTitle:'カメラで読み取る', cameraBody:'別の端末でAnimated QRを表示し、QR全体が枠に入るようにカメラを向けてください。取得済みブロックは自動で蓄積します。', startCamera:'カメラを開始', stopCamera:'カメラを停止', cameraAlign:'QR全体を枠に合わせてください', exposureLabel:'露出補正', exposureHint:'画面が白く光る場合は、左へ動かすと白飛びを抑えられます。', orWebp:'またはWebPファイルから', videoDropTitle:'Animated WebPを選択', videoDropBody:'またはここへドロップ · .webp', replaceVideo:'別のWebP', scanSpeedLabel:'解析速度', scanReliable:'確実 · 1×', scanFast:'高速 · 2×', scanTurbo:'ターボ · 3×', rescanLabel:'取りこぼしたとき', rescanBody:'カメラでは画面を向け続けると不足分を自動補完します。WebP解析では同じファイルを再解析できます。', decodeModeLabel:'高速解析', decodeModeBody:'Animated WebPのフレームを表示時間を待たずに直接解析します。', startScan:'WebPを解析', stopScan:'停止', resetRestore:'復元状態をリセット', acceptedLabel:'取得済み', missingLabel:'不足', invalidLabel:'破損フレーム', passLabel:'解析回数', restoreReady:'元のファイルを復元しました', downloadRestored:'元のファイルを保存', downloadReceipt:'検証記録を保存', receiptPrivacy:'検証記録にはファイル名・サイズ・SHA-256が含まれ、ファイルを特定できる場合があります。共有前に内容を確認してください。', savedReceipt:'検証記録を保存しました。', helpReceipt:'復元に成功したら「検証記録を保存」でJSONを保存できます。元ファイルのデータは含まず、ファイル名・サイズ・完全なSHA-256と転送情報を記録します。ファイルを特定できる場合があるため、共有前に確認してください。チェックサム一致は暗号化・認証・署名付き証明書ではありません。リセットや別のWebPへの切り替えで現在の結果は消去され、再検証が必要です。', footer:'ファイルの変換はブラウザー内で完結', previewUnavailable:'プレビューを表示できません', generatedPreviewFallbackBody:'WebPは生成済みです。保存や復元テストはそのまま利用できます。', restorePreviewFallbackBody:'画像表示に対応していない場合でも、WebPの直接解析はそのまま利用できます。',
-          helpCreateTitle:'Animated QRを作る', helpCreate1:'「Animated QRを作る」で1 MiB以下のファイルを選びます。カメラ復元しやすいよう、上限自体を1 MiBにしています。', helpCreate2:'通常は「カメラ優先・1 QR / frame」「6 fps」がおすすめです。1枚のQRを大きく粗くして、画面撮影で読み取りやすくしています。', helpCreate3:'完成したAnimated WebPを保存します。', helpRestoreTitle:'Animated QRから復元', helpRestore1:'別端末でAnimated QRを表示して「カメラを開始」を押し、QR全体を枠に合わせます。WebPファイルを直接選んで解析することもできます。', helpRestore2:'カメラ読み取りではデータQRをメタデータより先に拾っても仮保存します。メタデータQRも約2秒ごとに再表示されるため、先頭を待つ必要はありません。', helpRestore3:'すべて揃うとSHA-256で検証し、一致した場合だけ元ファイルを保存できます。', helpPrivacyTitle:'プライバシー', helpPrivacyBody:'ファイル、WebP、解析結果はこのブラウザー内だけで処理されます。このアプリは実行時にネットワーク接続しません。', helpNotesTitle:'注意事項', helpNoteEncryption:'生成したAnimated WebPには元ファイルのデータが入っています。暗号化はしていないため、WebPを持つ人は元ファイルを復元できます。', helpNoteSize:'QRを読み取りやすくするため、1 MiB以下の小さなファイル専用です。Animated WebPは元ファイルよりかなり大きくなる場合があります。', helpNoteCodec:'出力はAnimated WebPです。カメラ復元では別端末に表示して読み取れます。WebPファイルを直接解析する場合はImageDecoder対応ブラウザーが必要です。', helpNoteDrops:'QRの読み取りに失敗したフレームがあっても、同じWebPを再解析すると不足分だけ補完できます。', helpOffline:'CRC32で各データブロックを、SHA-256で復元ファイル全体を検証します。ただし欠落訂正や暗号化を行うツールではありません。',
+          animatedPreviewLabel:'保存するアニメーション', stillPreviewLabel:'最後のコマ（静止画）', modeLabel:'作業の切り替え', appInfoTitle:'アプリ情報', versionLabel:'バージョン', licenseLabel:'ライセンス', buildLabel:'ビルド日時', helpTitle:'使い方と注意事項', close:'閉じる', localBadge:'完全ローカル処理',
+          createTab:'Animated QRを作る', restoreTab:'QRから復元', sourceDropTitle:'ファイルを選択', sourceDropBody:'またはここへドロップ · 最大1 MiB', replaceFile:'別のファイル', layoutLabel:'1フレームのQR数', fastMode:'速度優先：4個', compatMode:'カメラ優先：1個', fpsLabel:'フレームレート', chunksLabel:'データブロック', framesLabel:'データフレーム', durationLabel:'目安時間', outputLabel:'WebPサイズ目安', largeSourceWarning:'512 KiBを超えるとフレーム数がかなり増えます。カメラ復元を優先してQRを大きめにしているため、1 MiB以下限定です。', generate:'Animated WebPを生成', cancel:'キャンセル', videoReady:'Animated QRを作成しました', downloadVideo:'WebPを保存', fullscreenQr:'QRを全画面表示', testRestore:'このWebPを復元テスト', cameraTitle:'カメラで読み取る', cameraBody:'別の端末に表示したQR全体を枠に合わせます。', startCamera:'カメラを開始', stopCamera:'カメラを停止', cameraAlign:'QR全体を枠に合わせてください', exposureLabel:'露出補正', exposureHint:'画面が白く光る場合は、左へ動かすと白飛びを抑えられます。', orWebp:'またはWebPファイルから', videoDropTitle:'Animated WebPを選択', videoDropBody:'またはここへドロップ · .webp', replaceVideo:'別のWebP', scanSpeedLabel:'解析速度', scanReliable:'確実 · 1×', scanFast:'高速 · 2×', scanTurbo:'ターボ · 3×', decodeModeBody:'Animated WebPのフレームを表示時間を待たずに直接解析します。', startScan:'WebPを解析', stopScan:'停止', resetRestore:'復元状態をリセット', acceptedLabel:'取得済み', missingLabel:'不足', invalidLabel:'破損フレーム', passLabel:'解析回数', restoreReady:'元のファイルを復元しました', downloadRestored:'元のファイルを保存', downloadReceipt:'検証記録を保存', receiptPrivacy:'検証記録にはファイル名・サイズ・SHA-256が含まれ、ファイルを特定できる場合があります。共有前に内容を確認してください。', savedReceipt:'検証記録を保存しました。', helpReceipt:'復元に成功したら「検証記録を保存」でJSONを保存できます。元ファイルのデータは含まず、ファイル名・サイズ・完全なSHA-256と転送情報を記録します。ファイルを特定できる場合があるため、共有前に確認してください。チェックサム一致は暗号化・認証・署名付き証明書ではありません。リセットや別のWebPへの切り替えで現在の結果は消去され、再検証が必要です。', previewUnavailable:'プレビューを表示できません', generatedPreviewFallbackBody:'WebPは生成済みです。保存や復元テストはそのまま利用できます。', restorePreviewFallbackBody:'画像表示に対応していない場合でも、WebPの直接解析はそのまま利用できます。',
+          helpCreateTitle:'Animated QRを作る', helpCreate1:'「Animated QRを作る」で1 MiB以下のファイルを選びます。カメラ復元しやすいよう、上限自体を1 MiBにしています。', helpCreate2:'通常は「カメラ優先：1個」「6 fps」がおすすめです。1枚のQRを大きく粗くして、画面撮影で読み取りやすくしています。', helpCreate3:'完成したAnimated WebPを保存します。', helpRestoreTitle:'Animated QRから復元', helpRestore1:'別端末でAnimated QRを表示して「カメラを開始」を押し、QR全体を枠に合わせます。WebPファイルを直接選んで解析することもできます。', helpRestore2:'カメラ読み取りではデータQRをメタデータより先に拾っても仮保存します。メタデータQRも約2秒ごとに再表示されるため、先頭を待つ必要はありません。', helpRestore3:'すべて揃うとSHA-256で検証し、一致した場合だけ元ファイルを保存できます。', helpPrivacyTitle:'プライバシー', helpPrivacyBody:'ファイル、WebP、解析結果はこのブラウザー内だけで処理されます。このアプリは実行時にネットワーク接続しません。', helpNotesTitle:'注意事項', helpNoteEncryption:'生成したAnimated WebPには元ファイルのデータが入っています。暗号化はしていないため、WebPを持つ人は元ファイルを復元できます。', helpNoteSize:'QRを読み取りやすくするため、1 MiB以下の小さなファイル専用です。Animated WebPは元ファイルよりかなり大きくなる場合があります。', helpNoteCodec:'出力はAnimated WebPです。カメラ復元では別端末に表示して読み取れます。WebPファイルを直接解析する場合はImageDecoder対応ブラウザーが必要です。', helpNoteDrops:'QRの読み取りに失敗したフレームがあっても、同じWebPを再解析すると不足分だけ補完できます。', helpOffline:'CRC32で各データブロックを、SHA-256で復元ファイル全体を検証します。ただし欠落訂正や暗号化を行うツールではありません。',
           confirmTitle:'確認', confirmReplace:'現在の生成結果を破棄して別のファイルを選びますか？', confirmResetRestore:'取得済みの復元データをすべて消去しますか？', continueAction:'続ける', resetAction:'リセットする',
           fileTooLarge:'ファイルが大きすぎます。1 MiB以下にしてください。', unsupportedWebP:'このブラウザーではWebP画像を生成できません。別のブラウザーでお試しください。', unsupportedDecoder:'このブラウザーではAnimated WebPのフレーム解析に対応していません。', unsupportedDecoderBody:'Chrome / EdgeなどImageDecoder対応ブラウザーで復元してください。', webpOnly:'Animated WebP（.webp）を選択してください。', dependencyError:'内包ライブラリを読み込めませんでした。ビルドされたHTMLを開いているか確認してください。', readyToGenerate:'生成準備完了', hashing:'ファイルを検証しています…', compressing:'転送量を最適化しています…', recording:'QRフレームを生成しています', finalizing:'Animated WebPを仕上げています…', generationCancelled:'Animated WebP生成をキャンセルしました。', generationFailed:'Animated WebP生成に失敗しました。', noSource:'先にファイルを選択してください。',
           cameraPreparing:'カメラを準備しています…', cameraSearching:'Animated QRを読み取っています…', cameraPrecollecting:'データを先に取得中 · メタデータ待ち', cameraCollecting:'カメラでデータブロックを取得しています', cameraUnavailable:'この環境ではカメラを使用できません。', cameraError:'カメラを開始できませんでした。ブラウザーのカメラ権限を確認してください。', scanPreparing:'Animated WebPを準備しています…', scanSearching:'Animated QRを解析しています…', scanPrecollecting:'データを先に取得中 · メタデータ待ち', scanCollecting:'データブロックを解析しています', scanComplete:'すべてのチャンクを取得しました。ファイルを検証しています…', scanMissing:'不足チャンクがあります。同じWebPをもう一度解析してください。', scanStopped:'解析を停止しました。取得済みデータは保持しています。', scanFailed:'Animated WebPの解析中にエラーが発生しました。', notOpticalVideo:'Optical FileのAnimated QRを確認できませんでした。', hashMismatch:'SHA-256が一致しません。復元データが破損しています。', verified:'SHA-256一致', resetDone:'復元状態をリセットしました。', savedVideo:'WebPを保存しました。', savedFile:'元のファイルを保存しました。', libraryLoading:'復元機能を準備中…', libraryReady:'準備完了',
           videoFileLabel:'Animated WebP', sourceFileLabel:'元ファイル', formatLabel:'形式', sizeLabel:'サイズ'
         },
         en: {
-          brandMeta:'Turn files into animated QR', helpTitle:'How to use & notes', close:'Close', introTitle:'Turn a file into animated QR.', lead:'Convert a file into QR frames, save them as one Animated WebP, then restore it with another device camera or by decoding the WebP directly.', localBadge:'Fully local processing',
-          createTab:'Create Animated QR', restoreTab:'Restore from Animated QR', createTitle:'Create Animated QR', createBody:'Turn a file up to 1 MiB into low-glare, lower-density QR frames for camera scanning and save them as one Animated WebP.', sourceDropTitle:'Choose a file', sourceDropBody:'or drop it here · up to 1 MiB', replaceFile:'Choose another file', layoutLabel:'Transport mode', fastMode:'Faster · 4 QR / frame', compatMode:'Camera-first · 1 QR / frame', fpsLabel:'Frame rate', chunksLabel:'Data blocks', framesLabel:'Data frames', durationLabel:'Estimated time', outputLabel:'Est. WebP size', largeSourceWarning:'Over 512 KiB, the frame count grows quickly. To keep QR codes easier to scan, this tool is limited to 1 MiB.', generate:'Generate Animated WebP', cancel:'Cancel', videoReady:'Animated QR created', downloadVideo:'Save WebP', fullscreenQr:'Show QR fullscreen', testRestore:'Test restore this WebP', technicalTitle:'Technical details', chunkCheck:'Chunk check', fileCheck:'File check',
-          restoreTitle:'Restore from Animated QR', restoreBody:'Scan an Animated QR shown on another device with the camera, or load the WebP directly.', cameraTitle:'Scan with camera', cameraBody:'Show the Animated QR on another device and point this camera at it so the whole carrier fits inside the guide. Accepted blocks accumulate automatically.', startCamera:'Start camera', stopCamera:'Stop camera', cameraAlign:'Fit the whole QR inside the guide', exposureLabel:'Exposure', exposureHint:'If the screen blooms or washes out, move this left to reduce overexposure.', orWebp:'or restore from a WebP file', videoDropTitle:'Choose an Animated WebP', videoDropBody:'or drop it here · .webp', replaceVideo:'Choose another WebP', scanSpeedLabel:'Scan speed', scanReliable:'Reliable · 1×', scanFast:'Fast · 2×', scanTurbo:'Turbo · 3×', rescanLabel:'If frames are missed', rescanBody:'With the camera, keep the carrier in view to fill missing blocks automatically. For WebP analysis, scan the same file again.', decodeModeLabel:'Fast decode', decodeModeBody:'Frames are decoded directly without waiting for animation playback.', startScan:'Analyze WebP', stopScan:'Stop', resetRestore:'Reset restore state', acceptedLabel:'Accepted', missingLabel:'Missing', invalidLabel:'Invalid frames', passLabel:'Scan passes', restoreReady:'Original file restored', downloadRestored:'Save original file', downloadReceipt:'Save verification receipt', receiptPrivacy:'The receipt includes the filename, size and SHA-256, which may identify the file. Review it before sharing.', savedReceipt:'Verification receipt saved.', helpReceipt:'After a successful restore, save a JSON verification receipt with the output filename, size, complete SHA-256 and compact transport details. It contains no file contents, but the metadata may identify the file: review it before sharing. A matching checksum is not encryption, authentication or a signed certificate. Resetting or choosing another WebP clears the current result and requires verification again.', footer:'File conversion stays in the browser', previewUnavailable:'Preview unavailable', generatedPreviewFallbackBody:'The WebP was generated successfully. Saving and restore testing are still available.', restorePreviewFallbackBody:'Even if the image preview is unavailable, direct WebP analysis can still be used.',
+          animatedPreviewLabel:'Animation to save', stillPreviewLabel:'Last frame (still image)', modeLabel:'Task', appInfoTitle:'App info', versionLabel:'Version', licenseLabel:'License', buildLabel:'Built', helpTitle:'How to use & notes', close:'Close', localBadge:'Fully local processing',
+          createTab:'Create Animated QR', restoreTab:'Restore from Animated QR', sourceDropTitle:'Choose a file', sourceDropBody:'or drop it here · up to 1 MiB', replaceFile:'Choose another file', layoutLabel:'Transport mode', fastMode:'Faster · 4 QR / frame', compatMode:'Camera-first · 1 QR / frame', fpsLabel:'Frame rate', chunksLabel:'Data blocks', framesLabel:'Data frames', durationLabel:'Estimated time', outputLabel:'Est. WebP size', largeSourceWarning:'Over 512 KiB, the frame count grows quickly. To keep QR codes easier to scan, this tool is limited to 1 MiB.', generate:'Generate Animated WebP', cancel:'Cancel', videoReady:'Animated QR created', downloadVideo:'Save WebP', fullscreenQr:'Show QR fullscreen', testRestore:'Test restore this WebP', cameraTitle:'Scan with camera', cameraBody:'Fit the entire QR on the other screen inside the camera guide.', startCamera:'Start camera', stopCamera:'Stop camera', cameraAlign:'Fit the whole QR inside the guide', exposureLabel:'Exposure', exposureHint:'If the screen blooms or washes out, move this left to reduce overexposure.', orWebp:'Or use a WebP file', videoDropTitle:'Choose an Animated WebP', videoDropBody:'or drop it here · .webp', replaceVideo:'Choose another WebP', scanSpeedLabel:'Scan speed', scanReliable:'Reliable · 1×', scanFast:'Fast · 2×', scanTurbo:'Turbo · 3×', decodeModeBody:'Frames are decoded directly without waiting for animation playback.', startScan:'Analyze WebP', stopScan:'Stop', resetRestore:'Reset restore state', acceptedLabel:'Accepted', missingLabel:'Missing', invalidLabel:'Invalid frames', passLabel:'Scan passes', restoreReady:'Original file restored', downloadRestored:'Save original file', downloadReceipt:'Save verification receipt', receiptPrivacy:'The receipt includes the filename, size and SHA-256, which may identify the file. Review it before sharing.', savedReceipt:'Verification receipt saved.', helpReceipt:'After a successful restore, save a JSON verification receipt with the output filename, size, complete SHA-256 and compact transport details. It contains no file contents, but the metadata may identify the file: review it before sharing. A matching checksum is not encryption, authentication or a signed certificate. Resetting or choosing another WebP clears the current result and requires verification again.', previewUnavailable:'Preview unavailable', generatedPreviewFallbackBody:'The WebP was generated successfully. Saving and restore testing are still available.', restorePreviewFallbackBody:'Even if the image preview is unavailable, direct WebP analysis can still be used.',
           helpCreateTitle:'Create Animated QR', helpCreate1:'Choose a file up to 1 MiB. The hard limit is 1 MiB so the QR codes stay easier to scan with a camera.', helpCreate2:'For camera restore, use “Camera-first · 1 QR / frame” at 6 fps. A single larger, lower-density QR is much easier to scan from another screen.', helpCreate3:'Save the completed Animated WebP.', helpRestoreTitle:'Restore from Animated QR', helpRestore1:'On another device, display the Animated QR, start the camera, and align the whole QR carrier with the guide. You can also select the WebP file directly.', helpRestore2:'Camera restore keeps valid data blocks even before metadata is seen. Metadata is repeated about every two seconds, so you do not need to wait for the animation to loop back to the start.', helpRestore3:'When all chunks are present, SHA-256 is checked and the file can be saved only after a match.', helpPrivacyTitle:'Privacy', helpPrivacyBody:'Files, WebP images, and decoded data are processed only inside this browser. The app makes no runtime network connection.', helpNotesTitle:'Notes', helpNoteEncryption:'The generated Animated WebP contains the source data. It is not encrypted, so anyone with the WebP can reconstruct the file.', helpNoteSize:'The Animated WebP can be much larger than the source. This tool is intended for small files.', helpNoteCodec:'The output format is Animated WebP. Camera restore scans it from another device. Direct WebP file analysis requires ImageDecoder support.', helpNoteDrops:'If a QR frame is missed, scan the same WebP again to fill only the missing blocks.', helpOffline:'CRC32 checks each data block and SHA-256 verifies the final file. This is not an erasure-correction or encryption tool.',
           confirmTitle:'Confirm', confirmReplace:'Discard the current generated result and choose another source file?', confirmResetRestore:'Delete all chunks collected for the current restore session?', continueAction:'Continue', resetAction:'Reset',
           fileTooLarge:'The file is too large. Please keep it at 1 MiB or below.', unsupportedWebP:'This browser cannot encode WebP images.', unsupportedDecoder:'Animated WebP frame decoding is not supported in this browser.', unsupportedDecoderBody:'Use a browser with ImageDecoder support such as Chrome or Edge.', webpOnly:'Choose an Animated WebP (.webp) file.', dependencyError:'The embedded libraries could not be loaded. Make sure you opened the built HTML.', readyToGenerate:'Ready to generate', hashing:'Verifying the source file…', compressing:'Optimizing transfer size…', recording:'Generating QR frames', finalizing:'Finalizing Animated WebP…', generationCancelled:'Animated WebP generation cancelled.', generationFailed:'Animated WebP generation failed.', noSource:'Choose a source file first.',
@@ -626,6 +593,7 @@
       let generatedBlob = null;
       let generatedUrl = '';
       let generatedFilename = '';
+      let generating = false;
       let generationAbort = false;
             let restoreVideoFile = null;
       let restoreVideoUrl = '';
@@ -699,27 +667,49 @@
         $('#languageButton').title = language === 'ja' ? '英語に切り替え' : 'Switch to Japanese';
         document.title = APP_CONFIG.name;
         $('#brandName').textContent = APP_CONFIG.name;
-        $('#footerName').textContent = APP_CONFIG.name;
         updateSourceCard(); updateVideoCard(); updateRestoreStatus(); updateEstimates();
       }
       function setMode(mode) {
         const create = mode === 'create';
         if (create && cameraRunning) stopCamera({ keepStatus:true });
         $('#createTab').setAttribute('aria-selected', String(create)); $('#restoreTab').setAttribute('aria-selected', String(!create));
+        $('#createTab').tabIndex = create ? 0 : -1; $('#restoreTab').tabIndex = create ? -1 : 0;
         $('#createPanel').hidden = !create; $('#restorePanel').hidden = create;
-        if (!create && $('#restorePanel').hidden === false) requestAnimationFrame(() => $('#restorePanel').scrollIntoView({ block: 'nearest' }));
       }
-      function makeDropZone(zone, input, handler) {
-        ['dragenter','dragover'].forEach(type => zone.addEventListener(type, e => { e.preventDefault(); zone.classList.add('dragover'); }));
-        ['dragleave','drop'].forEach(type => zone.addEventListener(type, e => { e.preventDefault(); zone.classList.remove('dragover'); }));
-        zone.addEventListener('drop', e => { const file = e.dataTransfer?.files?.[0]; if (file) handler(file); });
-        input.addEventListener('change', () => { const file = input.files?.[0]; if (file) handler(file); input.value = ''; });
+      function makeDropZone(zone, card, input, replace, handler) {
+        // The selected row replaces the empty target. Both accept the same files.
+        for (const target of [zone, card]) {
+          for (const type of ['dragenter','dragover']) target.addEventListener(type, event => {
+            event.preventDefault();
+            const files = event.dataTransfer?.types.includes('Files');
+            if (event.dataTransfer) event.dataTransfer.dropEffect = files && !replace.disabled ? 'copy' : 'none';
+            target.classList.toggle('dragover', Boolean(files && !replace.disabled));
+          });
+          target.addEventListener('dragleave', event => {
+            if (!target.contains(event.relatedTarget)) target.classList.remove('dragover');
+          });
+          target.addEventListener('drop', event => {
+            event.preventDefault(); target.classList.remove('dragover');
+            const file = event.dataTransfer?.files?.[0];
+            if (file && !replace.disabled) handler(file);
+          });
+        }
+        input.addEventListener('change', async () => {
+          const file = input.files?.[0], focused = document.activeElement === input;
+          input.value = '';
+          if (!file || replace.disabled) return;
+          await handler(file);
+          if (focused && zone.hidden && (document.activeElement === document.body || document.activeElement === input)) {
+            replace.focus({ preventScroll: true });
+          }
+        });
       }
       function updateSourceCard() {
         $('#sourceDropZone').hidden = Boolean(sourceFile);
         $('#sourceFileCard').hidden = !sourceFile;
+        $('#createEstimate').hidden = !sourceFile;
         if (sourceFile) { $('#sourceFileName').textContent = sourceFile.name; $('#sourceFileMeta').textContent = `${formatBytes(sourceFile.size)} · ${sourceFile.type || 'application/octet-stream'}`; }
-        $('#generateButton').disabled = !sourceFile || !librariesReady;
+        $('#generateButton').disabled = !sourceFile || !librariesReady || generating;
       }
       function updateRestoreControls() {
         $('#scanButton').disabled = !restoreVideoFile || !librariesReady || scanning || cameraRunning;
@@ -741,7 +731,7 @@
           const ok = await AppConfirm.ask({ title:t('confirmTitle'), message:t('confirmReplace'), confirmLabel:t('continueAction'), cancelLabel:t('cancel'), tone:'danger' });
           if (!ok) return;
         }
-        sourceFile = file; clearGeneratedResult(); updateSourceCard(); updateEstimates();
+        sourceFile = file; clearGeneratedResult(); if (librariesReady) $('#generateStatus').hidden = true; updateSourceCard(); updateEstimates();
       }
       async function selectRestoreVideo(file, { preserve = false } = {}) {
         if (!file || (!/\.webp$/i.test(file.name) && file.type !== 'image/webp')) { showToast(t('webpOnly')); return false; }
@@ -947,7 +937,8 @@
       function setGenerateProgress(percent,title,text){ $('#generateStatus').hidden=false; $('#generateStatusTitle').textContent=title; $('#generateStatusValue').textContent=`${Math.round(percent)}%`; $('#generateProgress').style.width=`${Math.max(0,Math.min(100,percent))}%`; $('#generateStatusText').textContent=text||''; }
       function setGenerateProgressThrottled(percent,title,text,force=false){ const now=performance.now(); if(!force&&now-lastGenerateUiAt<100)return; lastGenerateUiAt=now; setGenerateProgress(percent,title,text); }
       async function generateVideo(){
-        if(!sourceFile||!librariesReady){showToast(t('noSource'));return;} clearGeneratedResult(); generationAbort=false; $('#generateButton').disabled=true; $('#cancelGenerateButton').hidden=false; $('#replaceSourceButton').disabled=true; $('#fpsSelect').disabled=true; $$('input[name="tileMode"]').forEach(input=>input.disabled=true);
+        if (generating) return;
+        if(!sourceFile||!librariesReady){showToast(t('noSource'));return;} generating = true; clearGeneratedResult(); generationAbort=false; $('#generateButton').disabled=true; $('#cancelGenerateButton').hidden=false; $('#replaceSourceButton').disabled=true; $('#fpsSelect').disabled=true; $$('input[name="tileMode"]').forEach(input=>input.disabled=true);
         try{
           if(!HTMLCanvasElement.prototype.toBlob) throw new Error(t('unsupportedWebP'));
           setGenerateProgress(2,t('hashing'),sourceFile.name); const buffer=await sourceFile.arrayBuffer(),sourceBytes=new Uint8Array(buffer),hash=await sha256Hex(buffer);
@@ -970,7 +961,7 @@
           await drawFullQr(canvas,createEndPayload(meta),'END'); frames.push(await canvasToWebP(canvas,1)); durations.push(350);
           setGenerateProgress(93,t('finalizing'),`${frames.length} frames`); generatedBlob=await buildAnimatedWebP(frames,FRAME_SIZE,FRAME_SIZE,durations); generatedUrl=URL.createObjectURL(generatedBlob); generatedFilename=`${safeFilename(sourceFile.name)}.qr-tape.webp`; setPreviewState('generated','none'); $('#generatedVideo').src=generatedUrl; $('#videoResultMeta').textContent=`${generatedFilename} · ${formatBytes(generatedBlob.size)} · ${frames.length} frames · SHA-256 ${hash.slice(0,12)}…`; $('#createResult').hidden=false; setGenerateProgress(100,t('videoReady'),generatedFilename); $('#createResult').scrollIntoView({behavior:'smooth',block:'nearest'});
         }catch(error){ if(error?.name==='AbortError'){setGenerateProgress(0,t('generationCancelled'),'');} else {console.error(error);setGenerateProgress(0,t('generationFailed'),error?.message||'');} }
-        finally{$('#generateButton').disabled=!sourceFile||!librariesReady; $('#cancelGenerateButton').hidden=true; $('#replaceSourceButton').disabled=false; $('#fpsSelect').disabled=false; $$('input[name="tileMode"]').forEach(input=>input.disabled=false); generationAbort=false;}
+        finally{generating = false; $('#generateButton').disabled=!sourceFile||!librariesReady; $('#cancelGenerateButton').hidden=true; $('#replaceSourceButton').disabled=false; $('#fpsSelect').disabled=false; $$('input[name="tileMode"]').forEach(input=>input.disabled=false); generationAbort=false;}
       }
       function cancelGeneration(){ generationAbort=true; }
       function downloadBlob(blob,filename){ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000); }
@@ -1348,17 +1339,29 @@
 
       attachPreviewHandlers('generated');
       attachPreviewHandlers('restore');
-      $('#versionBadge').textContent = `v${APP_CONFIG.version}`;
+      $('#footerVersion').textContent = $('#helpVersion').textContent = `v${APP_CONFIG.version}`;
+      const built = $('#helpBuildUtc');
+      built.dateTime = BUILD_MANIFEST.generatedAtUtc;
+      built.textContent = BUILD_MANIFEST.generatedAtUtc.slice(0,19).replace('T',' ') + ' UTC';
       $('#createTab').addEventListener('click',() => setMode('create')); $('#restoreTab').addEventListener('click',() => setMode('restore'));
+      const modeTabs = [$('#createTab'), $('#restoreTab')];
+      modeTabs.forEach((tab, index) => tab.addEventListener('keydown', event => {
+        const target = { ArrowLeft:1-index, ArrowRight:1-index, Home:0, End:1 }[event.key];
+        if (target === undefined || event.altKey || event.ctrlKey || event.metaKey) return;
+        event.preventDefault();
+        // Explore either tab without switching away from a running camera.
+        modeTabs[target].focus();
+      }));
       $('#languageButton').addEventListener('click',() => { language = language === 'ja' ? 'en' : 'ja'; writeStorage(`${APP_CONFIG.slug}:language`,language); applyLanguage(); });
       const helpDialog = $('#helpDialog'); $('#helpButton').addEventListener('click',() => helpDialog.showModal()); $('#closeHelpButton').addEventListener('click',() => helpDialog.close()); helpDialog.addEventListener('click',event => { const r=helpDialog.getBoundingClientRect(); if (event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom) helpDialog.close(); });
-      makeDropZone($('#sourceDropZone'),$('#sourceInput'),selectSource); makeDropZone($('#videoDropZone'),$('#videoInput'),file => selectRestoreVideo(file));
+      makeDropZone($('#sourceDropZone'), $('#sourceFileCard'), $('#sourceInput'), $('#replaceSourceButton'), selectSource);
+      makeDropZone($('#videoDropZone'), $('#videoFileCard'), $('#videoInput'), $('#replaceVideoButton'), file => selectRestoreVideo(file));
       $('#replaceSourceButton').addEventListener('click',() => $('#sourceInput').click()); $('#replaceVideoButton').addEventListener('click',() => $('#videoInput').click());
       $$('input[name="tileMode"]').forEach(input => input.addEventListener('change',configureCreateOptions)); $('#fpsSelect').addEventListener('change',updateEstimates);
       $('#generateButton').addEventListener('click',generateVideo); $('#cancelGenerateButton').addEventListener('click',cancelGeneration);
       $('#downloadVideoButton').addEventListener('click',() => { if (!generatedBlob) return; downloadBlob(generatedBlob,generatedFilename); showToast(t('savedVideo')); });
       $('#fullscreenQrButton').addEventListener('click',async () => { const img=$('#generatedVideo'); if (!generatedUrl) return; try { if (img.requestFullscreen) await img.requestFullscreen(); } catch (error) { console.info('Fullscreen is unavailable.', error); } });
-      $('#sendToRestoreButton').addEventListener('click',async () => { if (!generatedBlob) return; const file = new File([generatedBlob],generatedFilename,{ type:generatedBlob.type }); const selected = await selectRestoreVideo(file); if (selected) setMode('restore'); });
+      $('#sendToRestoreButton').addEventListener('click',async () => { if (!generatedBlob) return; const file = new File([generatedBlob],generatedFilename,{ type:generatedBlob.type }); const selected = await selectRestoreVideo(file); if (selected) { setMode('restore'); $('#restoreTab').focus(); } });
       $('#startCameraButton').addEventListener('click',startCamera); $('#stopCameraButton').addEventListener('click',() => stopCamera());
       $('#scanButton').addEventListener('click',startScan); $('#stopScanButton').addEventListener('click',stopScan);
       $('#resetRestoreButton').addEventListener('click',async () => { if (!restoreState.meta && restoreState.accepted === 0) { resetRestoreState(true); return; } const ok = await AppConfirm.ask({ title:t('confirmTitle'),message:t('confirmResetRestore'),confirmLabel:t('resetAction'),cancelLabel:t('cancel'),tone:'danger' }); if (ok) resetRestoreState(true); });

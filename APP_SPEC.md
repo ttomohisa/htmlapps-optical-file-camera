@@ -79,4 +79,6 @@ The default carrier uses one lower-density QR per frame on a low-luminance gray 
 
 ## Shared phone layout
 
-Hide only the informational page footer at the existing 540px phone breakpoint. Preserve functional controls, header version, privacy distinctions, and all other responsive boundaries. The equivalent English local-processing badge reads `Fully local processing`.
+The app title, language switch and Help occupy the sticky header in both languages; the version is not part of the title. The Create/Restore tabs start the work area, with the existing local-processing shield on the right on desktop. Do not remove the native file pickers on mobile. Empty pickers show a drop affordance and keyboard focus; selected files show a replace control and still accept replacement drops. Show estimates only after source selection. File status and result warnings remain at the point of use.
+
+The tab list has one entry in the tab sequence. Left/Right and Home/End focus a tab; Enter/Space selects it. Merely browsing the tabs does not switch modes or stop the camera. Both Help and the desktop footer show the configured version. Help also shows MIT and the build manifest’s actual generation time in UTC. The desktop footer links to the source; hide the footer at 540px and below.

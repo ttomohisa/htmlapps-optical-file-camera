@@ -53,6 +53,15 @@ jobs:
         New-Item -ItemType Directory -Force -Path "test-results/mobile-layout" | Out-Null
         node scripts/mobile-layout.browser.cjs 2>&1 | Tee-Object -FilePath "test-results/mobile-layout/browser.log"
         if ($LASTEXITCODE -ne 0) { throw "Phone layout browser regression failed." }
+    - name: Exercise offline user workflows in Chromium
+      shell: pwsh
+      env:
+        NODE_PATH: ${{ runner.temp }}/mobile-layout-tests/node_modules
+      run: |
+        node scripts/workflow.browser.cjs dist/index.html
+        if ($LASTEXITCODE -ne 0) { throw "Readable HTML workflow failed." }
+        node scripts/workflow.browser.cjs dist/index.self-extract.html
+        if ($LASTEXITCODE -ne 0) { throw "Self-extracting HTML workflow failed." }
     - name: Upload phone layout screenshots
       if: always()
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

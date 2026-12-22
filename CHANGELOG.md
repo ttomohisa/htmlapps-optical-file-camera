@@ -1,11 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
-- Hide only the informational page footer at the existing 540px phone breakpoint. Preserve functional controls, header version, privacy distinctions, and all other responsive boundaries. The equivalent English local-processing badge reads `Fully local processing`.
-
-
-- Clarify Japanese and English help by removing internal layout, implementation, and audit commentary while preserving usage guidance and cautions.
+- Start directly with Create/Restore, keep the local-processing shield, and replace the empty picker with the selected file and estimates. The restore tab keeps both camera and WebP file entry points.
+- Give the picker and transfer options visible keyboard focus, add keyboard navigation to the tabs, and increase touch targets without changing the QR formats, limits or receipt schema.
+- Move version, license and the actual UTC build time to Help. The desktop footer shows the version and source link; the compact mobile view omits the footer.
+- Package both HTML variants, the ZIP and checksums for a version-increasing merge to main; Pages remains a separate deployment.
 
 ## 1.0.4 - 2026-10-11
 

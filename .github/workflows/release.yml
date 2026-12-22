@@ -1,0 +1,95 @@
+name: Publish versioned GitHub Release
+
+on:
+  push:
+    branches: [main]
+    paths: [app.config.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: optical-file-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 25
+    outputs:
+      tag: ${{ steps.gate.outputs.tag }}
+      artifact: ${{ steps.bundle.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Require a version increase; never overwrite a release
+        id: gate
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const tag = await require('./.github/scripts/release.cjs').prepare({github, context});
+            if (!tag) core.notice('No new version to publish.');
+            core.setOutput('tag', tag);
+      - name: Build and validate both standalone files
+        if: steps.gate.outputs.tag != ''
+        shell: pwsh
+        run: |
+          ./scripts/check-repository.ps1
+          node --test tests/release-contract.test.cjs
+          if ($LASTEXITCODE -ne 0) { throw 'Release contract tests failed.' }
+      - name: Package verified HTML, portable ZIP and checksums
+        if: steps.gate.outputs.tag != ''
+        env:
+          TAG: ${{ steps.gate.outputs.tag }}
+        shell: pwsh
+        run: |
+          python .github/scripts/package-release.py $env:TAG $env:GITHUB_SHA "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
+          if ($LASTEXITCODE -ne 0) { throw 'Release packaging failed.' }
+      - name: Save verified downloads for the publisher
+        id: bundle
+        if: steps.gate.outputs.tag != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: optical-file-release-${{ github.sha }}-${{ github.run_attempt }}
+          path: dist/release/
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.tag != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Retrieve only the trusted publisher and config at the exact merge
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/scripts/release.cjs
+            /app.config.json
+      - name: Require an explicit artifact ID (never download every artifact)
+        shell: bash
+        env:
+          BUNDLE_ID: ${{ needs.build.outputs.artifact }}
+        run: '[[ "$BUNDLE_ID" =~ ^[1-9][0-9]*$ ]]'
+      - name: Download this run's verified bundle (data only)
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact }}
+          digest-mismatch: error
+          merge-multiple: true
+          path: release-files
+      - name: Verify checksums, tag the exact commit, and publish
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          script: await require('./.github/scripts/release.cjs').publish({github, context});
