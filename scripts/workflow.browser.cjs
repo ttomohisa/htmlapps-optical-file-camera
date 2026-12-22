@@ -135,6 +135,13 @@ async function verify(file,width,language) {
     assert.ok(await el('generateButton').evaluate(e=>e.compareDocumentPosition(document.querySelector('#createSettings'))&Node.DOCUMENT_POSITION_FOLLOWING),'Generate is offered before optional settings');
     await el('restoreTab').click();
     assert.ok(await el('startCameraButton').evaluate(e=>e.getBoundingClientRect().bottom<=innerHeight+1),'the whole Start camera button is visible in the initial Receive viewport');
+    const cameraTitle=page.locator('#restorePanel .camera-card h2');
+    const cameraBody=page.locator('#restorePanel [data-i18n="cameraBody"]');
+    const webpTitle=el('webpMethodTitle');
+    assert.match(await cameraTitle.innerText(),language==='ja'?/カメラ/:/scan|camera/i);
+    assert.match(await cameraBody.innerText(),language==='ja'?/画面|端末/:/screen|device/i);
+    assert.match(await webpTitle.innerText(),/WebP/i);
+    assert.ok(await webpTitle.evaluate(e=>e.compareDocumentPosition(document.querySelector('#videoDropZone'))&Node.DOCUMENT_POSITION_FOLLOWING),'WebP method has its own picker separate from the camera');
     assert.ok(await el('videoDropZone').evaluate(e=>e.getBoundingClientRect().top<innerHeight));
     assert.ok(await el('receiptCompare').isVisible());
     await el('createTab').click();

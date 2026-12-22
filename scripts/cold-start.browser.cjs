@@ -9,15 +9,18 @@ async function checkColdStart(page,language,label) {
   assert.ok(await page.locator('#restorePanel').isHidden(),label+': no tab switched');
   assert.ok(await page.locator('#helpDialog').isHidden(),label+': Help need not be opened');
   assert.equal(await page.locator('main h1,main > .hero,main > .app-intro,main > .task-intro').count(),0,label+': no second app heading or hero');
-  const purpose=(await copy.locator('#transferPurpose').innerText()).trim();
-  const receiving=(await copy.locator('#transferReceive').innerText()).trim();
-  const purposeChecks=language==='ja'?
-    [/ファイル/,/1 MiB|小さな/,/別の端末/,/QR/] : [/file/i,/1 MiB|small/i,/another device|other device|second device|nearby device/i,/QR/];
-  const receiveChecks=language==='ja'?
-    [/受け取る(端末|側).*Optical File/,/(送り手|渡す側).*画面/,/QR/,/カメラ.*読/,/WebP.*選.*元のファイル/]:
-    [/Optical File.*receiv|receiv.*Optical File/i,/send.*screen/i,/QR/,/camera/i,/choose.*WebP.*original file|original file.*choose.*WebP/i];
-  for(const concept of purposeChecks)assert.match(purpose,concept,label+': first-use purpose');
-  for(const concept of receiveChecks)assert.match(receiving,concept,label+': receiver steps and fallback');
+  const introduction=copy.locator('#transferPurpose');
+  const purpose=(await introduction.innerText()).trim();
+  const concepts=language==='ja'?
+    [/ファイル/,/別の端末|ほかの端末/,/QR/] : [/file/i,/another device|other device|second device|nearby device/i,/QR/];
+  for(const concept of concepts) assert.match(purpose,concept,label+': first-use purpose');
+  assert.equal(await copy.locator('p').count(),1,label+': keep detailed receiver instructions in Receive');
+  const lines=await introduction.evaluate(e=>{
+    const range=document.createRange(); range.selectNodeContents(e);
+    return new Set(Array.from(range.getClientRects()).filter(r=>r.height&&r.width).map(r=>Math.round(r.top))).size;
+  });
+  assert.ok(lines>=1&&lines<=2,label+': introduction must fit within two rendered lines, found '+lines);
+  assert.match(await page.locator('#sourceDropZone .drop-body').innerText(),/1 MiB/,label+': size limit stays next to its file picker');
   if(page.viewportSize().height>=560){
     const viewport=page.viewportSize();
     for(const locator of [copy,page.locator('#sourceDropZone .drop-title'),page.locator('#generateButton')]){

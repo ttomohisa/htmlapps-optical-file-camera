@@ -2,7 +2,7 @@
 
 ## 1.1.0
 
-- Explain the device-to-device transfer and both ways to receive before the Send/Receive tabs. Put the original-file picker and QR creation first in Send; give camera and saved WebP separate paths in Receive.
+- Put one brief explanation before Send/Receive. Keep the size limit in the Send picker and show the camera and saved-WebP choices where they are used in Receive.
 - Explain camera startup failures next to the camera control and point to WebP restore. Prevent delayed camera startup from attaching a stream after leaving Restore.
 - Compare a saved file with a version 1 verification receipt without restoring again. The check is local and does not authenticate the sender.
 - Give the picker and transfer options visible keyboard focus, add keyboard navigation to the tabs, and increase touch targets without changing the QR formats, limits or receipt schema.
