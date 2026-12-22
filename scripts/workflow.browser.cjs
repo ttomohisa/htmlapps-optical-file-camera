@@ -5,6 +5,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
+const {checkColdStart}=require('./cold-start.browser.cjs');
 const {installCameraFixture,exerciseCameraGuide}=require('./camera-guidance.browser.cjs');
 const {installCompareFixture,exerciseReceiptCompare}=require('./receipt-compare.browser.cjs');
 const config = require(path.resolve('app.config.json'));
@@ -75,6 +76,7 @@ async function verify(file,width,language) {
     await page.goto(pathToFileURL(path.resolve(file)).href);
     await el('createTab').waitFor(); await page.waitForFunction(()=>!document.querySelector('#startCameraButton').disabled);
     if(await page.locator('html').getAttribute('lang')!==language) await el('languageButton').click();
+    await checkColdStart(page,language,label);
     assert.ok(await el('generateButton').isDisabled()); assert.ok(await el('downloadReceiptButton').isDisabled());
     assert.equal(await page.locator('body > footer').isVisible(),width>540);
     await checkDialogs(page);
@@ -132,7 +134,7 @@ async function verify(file,width,language) {
     assert.ok(await el('sourceDropZone').evaluate(e=>e.compareDocumentPosition(document.querySelector('#generateButton'))&Node.DOCUMENT_POSITION_FOLLOWING));
     assert.ok(await el('generateButton').evaluate(e=>e.compareDocumentPosition(document.querySelector('#createSettings'))&Node.DOCUMENT_POSITION_FOLLOWING),'Generate is offered before optional settings');
     await el('restoreTab').click();
-    assert.ok(await el('startCameraButton').evaluate(e=>e.getBoundingClientRect().top<innerHeight/2));
+    assert.ok(await el('startCameraButton').evaluate(e=>e.getBoundingClientRect().bottom<=innerHeight+1),'the whole Start camera button is visible in the initial Receive viewport');
     assert.ok(await el('videoDropZone').evaluate(e=>e.getBoundingClientRect().top<innerHeight));
     assert.ok(await el('receiptCompare').isVisible());
     await el('createTab').click();

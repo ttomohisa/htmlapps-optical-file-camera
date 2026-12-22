@@ -3,6 +3,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {pathToFileURL}=require('node:url'),{chromium}=require('playwright');
 const cfg={"slug": "optical-file-camera", "bp": 540, "nav": null, "help": "#helpButton", "lang": "#languageButton", "close": "#closeHelpButton", "badge": "[data-i18n=\"localBadge\"]", "hideBadge": false, "selfExtract": true};
+const {checkColdStart}=require('./cold-start.browser.cjs');
 const evidence=path.resolve('test-results/mobile-layout');
 async function bounds(locator,width,height,label,vertical=true){const r=await locator.boundingBox();assert.ok(r&&r.x>=-1&&r.x+r.width<=width+1&&(!vertical||(r.y>=-1&&r.y+r.height<=height+1)),label+': bounds '+JSON.stringify(r));}
 async function main(){fs.mkdirSync(evidence,{recursive:true});const browser=await chromium.launch(process.env.OPTICAL_CHROMIUM ? {executablePath:process.env.OPTICAL_CHROMIUM} : {});try{
@@ -13,6 +14,7 @@ page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()
 try{await page.goto(pathToFileURL(path.resolve(file)).href);await page.locator(cfg.help).waitFor();
 
 if(await page.locator('html').getAttribute('lang')!==language)await page.locator(cfg.lang).click();
+await checkColdStart(page,language,label);
 assert.equal((await page.locator(cfg.badge).textContent()).trim(),language==='ja'?'完全ローカル処理':'Fully local processing');
 assert.equal(await page.locator('.local-badge').isVisible(),cfg.hideBadge?width>cfg.bp:true,label+': existing badge visibility');if(await page.locator('.local-badge').isVisible())await bounds(page.locator('.local-badge'),width,height,label,false);
 assert.equal(await page.locator('body > footer').isVisible(),width>cfg.bp,label+': informational footer');

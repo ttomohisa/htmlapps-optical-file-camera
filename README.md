@@ -60,15 +60,15 @@ Python, Node.js, and a local web server are not required. The builder uses Windo
 
 ### Finding your way around
 
-Optical File turns a small file into a QR animation saved as a WebP. On another device, scan the animation with a camera; if you already have the WebP, open it in the app to recover the original without a camera.
+Optical File sends a file up to 1 MiB to another device as an animated QR (WebP). Open Optical File on both devices. On the receiving device, scan the QR shown on the sender’s screen in the app or choose the saved WebP to recover the original file.
 
-Start in **Create Animated QR** and choose or drop a file. The selected file and its estimates appear in place of the empty picker. Use **Restore from Animated QR** for either a camera or an existing WebP. With a keyboard, focus a tab, use ←/→ or Home/End to move, then Enter or Space to switch. Moving focus alone does not stop the camera.
+Start in **Send** and choose or drop a file. The selected file and its estimates appear in place of the empty picker. Use **Receive** for either a camera or an existing WebP. With a keyboard, focus a tab, use ←/→ or Home/End to move, then Enter or Space to switch. Moving focus alone does not stop the camera.
 
 Use **?** for instructions and privacy notes. At the bottom, expand **About this app** for the version, license, libraries and build time (UTC). Close Help with ×, Esc or the backdrop. **EN/JA** changes language without discarding the selected file. On desktop the footer also shows the version and repository link.
 
 ### Create an Animated QR
 
-1. Open **Create Animated QR**.
+1. Open **Send**.
 2. Select a file up to **1 MiB**.
 3. Choose **Make animated QR**. The defaults (**Camera-first · 1 QR / frame**, **6 fps**) work for most situations; change them below the button if needed.
 4. Save the `.webp` file or show the result fullscreen for another device to scan.
@@ -78,7 +78,7 @@ The app may gzip the source before QR encoding when compression produces a meani
 ### Restore with a camera
 
 1. Open Optical File on the receiving device.
-2. Switch to **Restore from Animated QR**.
+2. Switch to **Receive**.
 3. Start the camera and allow camera access.
 4. Display the Animated QR fullscreen on the sending device.
 5. Keep the whole QR inside the camera guide.
@@ -91,7 +91,7 @@ The scanner can keep CRC-valid data blocks even before metadata is detected. Met
 
 ### Restore directly from the WebP
 
-1. Open **Restore from Animated QR**.
+1. Open **Receive**.
 2. Choose the generated `.webp` file.
 3. Choose **Restore from WebP**.
 4. When all blocks are collected and SHA-256 matches, save the reconstructed file.
@@ -106,7 +106,7 @@ The receipt contains no file contents, QR data, camera data, session ID or histo
 
 ### Compare a saved file later
 
-In **Restore from Animated QR**, open **Compare a saved file**. Choose the file and an Optical File v1 verification receipt (.verification.json), then compare. No camera, WebP or previous restore session is needed. The app compares the current byte count and SHA-256 with the receipt; renaming does not affect the result.
+In **Receive**, open **Compare a saved file**. Choose the file and an Optical File v1 verification receipt (.verification.json), then compare. No camera, WebP or previous restore session is needed. The app compares the current byte count and SHA-256 with the receipt; renaming does not affect the result.
 
 A match does not prove who sent the file or that the receipt itself is trustworthy. Obtain the receipt from a source you trust. The receipt can be up to 16 KiB and the file up to 1 MiB. These choices and results stay in the browser session and are not saved by the app.
 
