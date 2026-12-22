@@ -17,6 +17,12 @@
 
 For GitHub Pages, one initial request downloads the HTML. Clear the Network panel after the page loads, switch the browser offline, and run the same flow.
 
+## Check the two recovery paths and receipt comparison
+
+- On a camera-less device and with site camera access denied, click Start camera. Each outcome should have its own guidance next to the button, and WebP analysis should still be available in a compatible browser. If testing a pending grant programmatically, leave Restore before it resolves and confirm that the returned stream stops without activating the hidden preview.
+- Save a receipt and reconstructed file, then reload. Open Compare a saved file in Restore and choose those two files. Rename the file and verify it still matches; change one byte without changing size and verify a mismatch. Try malformed/unsupported receipts and clear or replace inputs while comparison is pending. Reload and confirm no choices or comparison result persist.
+- Repeat in Japanese and English. On mobile, verify the first screen explains both restore methods without opening Help.
+
 ## Self-extracting variant
 
 Open `dist/index.self-extract.html` directly and repeat the same checks. Confirm the loader text is readable, the favicon matches `dist/index.html`, and the expanded application completes the create/restore flow without a runtime network connection.

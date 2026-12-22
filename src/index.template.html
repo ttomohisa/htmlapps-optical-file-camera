@@ -61,6 +61,10 @@
     .header-icon-button { display: inline-grid; place-items: center; }
     .header-icon-button svg { width: 20px; height: 20px; display: block; }
     .main { width: min(1100px,100%); margin: 0 auto; padding: 18px clamp(14px,2.8vw,30px) 32px; }
+    .task-intro { margin: 0 0 12px; }
+    .task-intro h2 { margin: 0; font-size: clamp(17px,2.7vw,20px); font-weight: 700; line-height: 1.3; }
+    .task-intro p,.create-hint { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .create-hint { margin: 0 0 10px; }
     .work-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .local-badge { display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; margin-top: 3px; padding: 7px 0; border: 0; border-radius: 0; color: var(--accent); background: transparent; font-size: 12px; font-weight: 500; white-space: nowrap; }
     .local-badge svg { width: 15px; height: 15px; }
@@ -142,6 +146,10 @@
     .camera-card { margin-top: 0; }
     .camera-card h2 { margin: 0; font-size: 17px; }
     .camera-card p { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .camera-feedback-message { margin-top: 10px; padding: 7px 0 7px 10px; border-inline-start: 2px solid var(--line); }
+    .camera-feedback-message[data-error] { border-color: var(--warning); }
+    .camera-feedback-message strong { font-size: 14px; }
+    .camera-feedback-message p { margin-top: 2px; }
     .camera-stage { position: relative; width: min(100%, 620px); aspect-ratio: 1 / 1; margin: 13px auto 0; overflow: hidden; border-radius: 14px; background: #111; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
     .camera-stage[hidden] { display: none; }
     .camera-stage video { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -159,7 +167,22 @@
     .camera-tuning-value { min-width: 38px; text-align: right; font-size: 11px; font-variant-numeric: tabular-nums; }
     .camera-tuning-note { margin: 6px 0 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
 
+    .receipt-compare { margin-top: 22px; border-top: 1px solid var(--line); }
+    .receipt-compare summary { padding: 12px 0; cursor: pointer; color: var(--accent); font-weight: 650; }
+    .compare-files { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(210px,100%),1fr)); gap: 10px 16px; }
+    .compare-files label { display: grid; gap: 4px; min-width: 0; font-size: 13px; font-weight: 650; }
+    .compare-picker { position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 44px; }
+    .compare-picker input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    .compare-choose { flex: none; border: 1px solid var(--line-strong); border-radius: 6px; padding: 7px 10px; color: var(--accent); }
+    .compare-picker input:focus-visible + .compare-choose { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .compare-picker:hover .compare-choose { background: var(--surface-hover); }
+    .compare-filename { min-width: 0; overflow-wrap: anywhere; color: var(--muted); font-weight: 400; }
+    .compare-status { margin: 8px 0 0; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+    .compare-status[data-state="matched"] { color: var(--accent); }
+    .compare-record-name { display: block; color: var(--muted); font-weight: 400; }
+    .compare-record-name[hidden] { display: none; }
     .restore-divider { display: flex; align-items: center; gap: 12px; margin: 22px 0 14px; color: var(--muted); font-size: 13px; font-weight: 650; }
+    .restore-divider > span { text-align: center; }
     .restore-divider::before,.restore-divider::after { content: ''; height: 1px; flex: 1; background: var(--line); }
     .restore-video { margin-top: 14px; display: grid; place-items: center; overflow: hidden; }
     .restore-video[hidden] { display: none; }
@@ -222,7 +245,8 @@
       .header-inner { padding-block: 8px; }
       .brand-mark { width: 34px; height: 34px; border-radius:25%; }
       .brand-name { font-size: 15px; }
-      .main { padding-top: 8px; }
+      .main { padding-top: 12px; }
+      .task-intro { margin-bottom: 8px; }
       .work-head { flex-direction: column-reverse; align-items: stretch; gap: 0; margin-bottom: 8px; }
       .local-badge { align-self: flex-end; padding-block: 3px; font-size: 11px; }
       .mode-switch { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -277,6 +301,10 @@
 
   <main class="main">
     <!-- APP:BEGIN Optical File application -->
+    <div class="task-intro">
+      <h2 data-i18n="introTitle">小さなファイルを、動くQRに。</h2>
+      <p data-i18n="introBody">動くQRをWebPで保存。別の端末のカメラで読み取るか、WebPを開いて元に戻せます。</p>
+    </div>
     <div class="work-head">
       <div class="mode-switch" role="tablist" data-i18n-aria-label="modeLabel" aria-label="作業の切り替え">
         <button class="mode-tab" id="createTab" role="tab" aria-selected="true" aria-controls="createPanel" type="button" data-i18n="createTab">Animated QRを作る</button>
@@ -289,6 +317,7 @@
     </div>
 
     <section class="panel" id="createPanel" role="tabpanel" aria-labelledby="createTab">
+      <p class="create-hint" data-i18n="createHint">別の端末で読み取るときは、作ったQRを全画面に表示します。</p>
       <label class="drop-zone" id="sourceDropZone">
         <input id="sourceInput" type="file">
         <span>
@@ -381,6 +410,12 @@
           <button class="button primary" id="startCameraButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2l1.2-2h5.6L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-i18n="startCamera">カメラを開始</span></button>
           <button class="button" id="stopCameraButton" type="button" hidden data-i18n="stopCamera">カメラを停止</button>
         </div>
+        <div id="cameraFeedback" role="status" aria-atomic="true">
+          <div class="camera-feedback-message" hidden>
+            <strong id="cameraFeedbackTitle"></strong>
+            <p id="cameraFeedbackText"></p>
+          </div>
+        </div>
         <div class="camera-stage" id="cameraStage" hidden>
           <video id="cameraVideo" autoplay muted playsinline></video>
           <div class="camera-guide" aria-hidden="true"></div>
@@ -396,7 +431,7 @@
         </div>
       </div>
 
-      <div class="restore-divider"><span data-i18n="orWebp">またはWebPファイルから</span></div>
+      <div class="restore-divider"><span data-i18n="orWebp">WebPから復元（カメラ不要）</span></div>
 
       <label class="drop-zone" id="videoDropZone">
         <input id="videoInput" type="file" accept="image/webp,.webp">
@@ -451,6 +486,35 @@
         <p class="hint" id="receiptPrivacy" data-i18n="receiptPrivacy">検証記録にはファイル名・サイズ・SHA-256が含まれ、ファイルを特定できる場合があります。共有前に内容を確認してください。</p>
       </div>
 
+      <details class="receipt-compare" id="receiptCompare">
+        <summary data-i18n="compareTitle">保存済みファイルを照合</summary>
+        <p class="hint" data-i18n="compareIntro">復元時に保存した検証記録と、手元のファイルを選びます。名前が変わっていても照合できます。</p>
+        <div class="compare-files">
+          <label>
+            <span id="compareReceiptLabel" data-i18n="compareReceiptLabel">検証記録（.json）</span>
+            <span class="compare-picker">
+              <input type="file" id="compareReceiptInput" aria-labelledby="compareReceiptLabel" accept=".json,application/json">
+              <span class="compare-choose" aria-hidden="true" data-i18n="compareChoose">選択</span>
+              <bdi class="compare-filename" aria-hidden="true" id="compareReceiptName" data-i18n="compareEmpty">未選択</bdi>
+            </span>
+          </label>
+          <label>
+            <span id="compareFileLabel" data-i18n="compareFileLabel">照合するファイル（1 MiBまで）</span>
+            <span class="compare-picker">
+              <input type="file" id="compareFileInput" aria-labelledby="compareFileLabel">
+              <span class="compare-choose" aria-hidden="true" data-i18n="compareChoose">選択</span>
+              <bdi class="compare-filename" aria-hidden="true" id="compareFileName" data-i18n="compareEmpty">未選択</bdi>
+            </span>
+          </label>
+        </div>
+        <div class="action-row">
+          <button type="button" class="button" id="compareRun" data-i18n="compareRun" disabled>照合する</button>
+          <button type="button" class="button" id="compareClear" data-i18n="compareClear" disabled>選択をクリア</button>
+        </div>
+        <p class="compare-status" role="status" aria-live="polite" aria-atomic="true" id="compareStatus" data-state="idle"><span id="compareMessage" data-i18n="compareIdle"></span><span class="compare-record-name" id="compareNameLine" hidden><span data-i18n="compareRecorded">記録時のファイル名：</span><bdi id="compareRecordedName"></bdi></span></p>
+        <p class="hint" data-i18n="compareCaution">サイズとSHA-256を比べます。記録そのものが正しいか、誰が送ったかは確認できません。</p>
+      </details>
+
       <canvas id="scanCanvas" width="900" height="900" hidden></canvas>
     </section>
     <!-- APP:END -->
@@ -473,11 +537,13 @@
       <h3 data-i18n="helpRestoreTitle">Animated QRから復元</h3>
       <ol><li data-i18n="helpRestore1">別端末でAnimated QRを表示して「カメラを開始」を押し、QR全体を枠に合わせます。WebPファイルを直接選んで解析することもできます。</li><li data-i18n="helpRestore2">カメラ読み取りではデータQRをメタデータより先に拾っても仮保存します。メタデータQRも約2秒ごとに再表示されるため、先頭を待つ必要はありません。</li><li data-i18n="helpRestore3">すべて揃うとSHA-256で検証し、一致した場合だけ元ファイルを保存できます。</li></ol>
       <p data-i18n="helpReceipt">復元に成功したら「検証記録を保存」でJSONを保存できます。元ファイルのデータは含まず、ファイル名・サイズ・完全なSHA-256と転送情報を記録します。ファイルを特定できる場合があるため、共有前に確認してください。チェックサム一致は暗号化・認証・署名付き証明書ではありません。リセットや別のWebPへの切り替えで現在の結果は消去され、再検証が必要です。</p>
+      <p data-i18n="helpCompare">あとでファイルを確認するには「QRから復元」の「保存済みファイルを照合」を開き、検証記録（JSON）とファイルを選んで「照合する」を押します。改名したファイルも確認できます。選択内容と結果は保存されません。</p>
       <h3 data-i18n="helpPrivacyTitle">プライバシー</h3>
       <p data-i18n="helpPrivacyBody">ファイル、WebP、解析結果はこのブラウザー内だけで処理されます。このアプリは実行時にネットワーク接続しません。</p>
       <h3 data-i18n="helpNotesTitle">注意事項</h3>
       <ul><li data-i18n="helpNoteEncryption">生成したAnimated WebPには元ファイルのデータが入っています。暗号化はしていないため、WebPを持つ人は元ファイルを復元できます。</li><li data-i18n="helpNoteSize">Animated WebPは元ファイルよりかなり大きくなる場合があります。小さなファイル向けです。</li><li data-i18n="helpNoteCodec">出力はAnimated WebPです。復元にはAnimated WebPのフレームデコードに対応したブラウザーが必要です。</li><li data-i18n="helpNoteDrops">QRの読み取りに失敗したフレームがあっても、同じWebPを再解析すると不足分だけ補完できます。</li></ul>
       <p data-i18n="decodeModeBody">Animated WebPのフレームを再生待ちせず直接解析します。</p>
+      <p data-i18n="helpCameraFallback">カメラが見つからない場合や、アクセスが許可されていない場合は、保存したWebPを直接選べます。WebPの直接解析にはImageDecoder対応ブラウザーが必要です。</p>
       <p class="dialog-note" data-i18n="helpOffline">CRC32で各データブロックを、SHA-256で復元ファイル全体を検証します。ただし欠落訂正や暗号化を行うツールではありません。</p>
       <p><span data-i18n="formatLabel">形式</span>: BK3M / BK2D · Animated WebP</p>
       <h3 data-i18n="appInfoTitle">アプリ情報</h3>
@@ -551,21 +617,71 @@
 
       const translations = {
         ja: {
+          compareTitle:"保存済みファイルを照合",
+          compareIntro:"復元時に保存した検証記録と、手元のファイルを選びます。名前が変わっていても照合できます。",
+          compareReceiptLabel:"検証記録（.json）",
+          compareFileLabel:"照合するファイル（1 MiBまで）",
+          compareChoose:"選択", compareEmpty:"未選択",
+          compareRun:"照合する",
+          compareClear:"選択をクリア",
+          compareRecorded:"記録時のファイル名：",
+          compareCaution:"サイズとSHA-256を比べます。記録そのものが正しいか、誰が送ったかは確認できません。",
+          compareIdle:"",
+          compareChecking:"照合中…",
+          compareMatched:"検証記録と一致しました。",
+          compareDifferent:"検証記録と一致しません。",
+          compareInvalid:"Optical Fileの検証記録として読み取れません。復元時に保存したJSONを選んでください。",
+          compareTooLarge:"照合できるファイルは1 MiBまでです。",
+          compareReceiptTooLarge:"検証記録が大きすぎます（上限16 KiB）。復元時に保存したJSONを選んでください。",
+          compareReadError:"この端末で照合できませんでした。ファイルを選び直してお試しください。",
+          helpCompare:"あとでファイルを確認するには「QRから復元」の「保存済みファイルを照合」を開き、検証記録（JSON）とファイルを選んで「照合する」を押します。改名したファイルも確認できます。選択内容と結果は保存されません。",
+          helpCameraFallback:'カメラが見つからない場合や、アクセスが許可されていない場合は、保存したWebPを直接選べます。WebPの直接解析にはImageDecoder対応ブラウザーが必要です。',
+          introTitle:'小さなファイルを、動くQRに。', introBody:'動くQRをWebPで保存。別の端末のカメラで読み取るか、WebPを開いて元に戻せます。', createHint:'別の端末で読み取るときは、作ったQRを全画面に表示します。',
           animatedPreviewLabel:'保存するアニメーション', stillPreviewLabel:'最後のコマ（静止画）', modeLabel:'作業の切り替え', appInfoTitle:'アプリ情報', versionLabel:'バージョン', licenseLabel:'ライセンス', buildLabel:'ビルド日時', helpTitle:'使い方と注意事項', close:'閉じる', localBadge:'完全ローカル処理',
-          createTab:'Animated QRを作る', restoreTab:'QRから復元', sourceDropTitle:'ファイルを選択', sourceDropBody:'またはここへドロップ · 最大1 MiB', replaceFile:'別のファイル', layoutLabel:'1フレームのQR数', fastMode:'速度優先：4個', compatMode:'カメラ優先：1個', fpsLabel:'フレームレート', chunksLabel:'データブロック', framesLabel:'データフレーム', durationLabel:'目安時間', outputLabel:'WebPサイズ目安', largeSourceWarning:'512 KiBを超えるとフレーム数がかなり増えます。カメラ復元を優先してQRを大きめにしているため、1 MiB以下限定です。', generate:'Animated WebPを生成', cancel:'キャンセル', videoReady:'Animated QRを作成しました', downloadVideo:'WebPを保存', fullscreenQr:'QRを全画面表示', testRestore:'このWebPを復元テスト', cameraTitle:'カメラで読み取る', cameraBody:'別の端末に表示したQR全体を枠に合わせます。', startCamera:'カメラを開始', stopCamera:'カメラを停止', cameraAlign:'QR全体を枠に合わせてください', exposureLabel:'露出補正', exposureHint:'画面が白く光る場合は、左へ動かすと白飛びを抑えられます。', orWebp:'またはWebPファイルから', videoDropTitle:'Animated WebPを選択', videoDropBody:'またはここへドロップ · .webp', replaceVideo:'別のWebP', scanSpeedLabel:'解析速度', scanReliable:'確実 · 1×', scanFast:'高速 · 2×', scanTurbo:'ターボ · 3×', decodeModeBody:'Animated WebPのフレームを表示時間を待たずに直接解析します。', startScan:'WebPを解析', stopScan:'停止', resetRestore:'復元状態をリセット', acceptedLabel:'取得済み', missingLabel:'不足', invalidLabel:'破損フレーム', passLabel:'解析回数', restoreReady:'元のファイルを復元しました', downloadRestored:'元のファイルを保存', downloadReceipt:'検証記録を保存', receiptPrivacy:'検証記録にはファイル名・サイズ・SHA-256が含まれ、ファイルを特定できる場合があります。共有前に内容を確認してください。', savedReceipt:'検証記録を保存しました。', helpReceipt:'復元に成功したら「検証記録を保存」でJSONを保存できます。元ファイルのデータは含まず、ファイル名・サイズ・完全なSHA-256と転送情報を記録します。ファイルを特定できる場合があるため、共有前に確認してください。チェックサム一致は暗号化・認証・署名付き証明書ではありません。リセットや別のWebPへの切り替えで現在の結果は消去され、再検証が必要です。', previewUnavailable:'プレビューを表示できません', generatedPreviewFallbackBody:'WebPは生成済みです。保存や復元テストはそのまま利用できます。', restorePreviewFallbackBody:'画像表示に対応していない場合でも、WebPの直接解析はそのまま利用できます。',
+          createTab:'Animated QRを作る', restoreTab:'QRから復元', sourceDropTitle:'ファイルを選択', sourceDropBody:'またはここへドロップ · 最大1 MiB', replaceFile:'別のファイル', layoutLabel:'1フレームのQR数', fastMode:'速度優先：4個', compatMode:'カメラ優先：1個', fpsLabel:'フレームレート', chunksLabel:'データブロック', framesLabel:'データフレーム', durationLabel:'目安時間', outputLabel:'WebPサイズ目安', largeSourceWarning:'512 KiBを超えるとフレーム数がかなり増えます。カメラ復元を優先してQRを大きめにしているため、1 MiB以下限定です。', generate:'Animated WebPを生成', cancel:'キャンセル', videoReady:'Animated QRを作成しました', downloadVideo:'WebPを保存', fullscreenQr:'QRを全画面表示', testRestore:'このWebPを復元テスト', cameraTitle:'カメラで読み取る', cameraBody:'別の端末に表示したQR全体を枠に合わせます。', startCamera:'カメラを開始', stopCamera:'カメラを停止', cameraAlign:'QR全体を枠に合わせてください', exposureLabel:'露出補正', exposureHint:'画面が白く光る場合は、左へ動かすと白飛びを抑えられます。', orWebp:'WebPから復元（カメラ不要）', videoDropTitle:'Animated WebPを選択', videoDropBody:'またはここへドロップ · .webp', replaceVideo:'別のWebP', scanSpeedLabel:'解析速度', scanReliable:'確実 · 1×', scanFast:'高速 · 2×', scanTurbo:'ターボ · 3×', decodeModeBody:'Animated WebPのフレームを表示時間を待たずに直接解析します。', startScan:'WebPを解析', stopScan:'停止', resetRestore:'復元状態をリセット', acceptedLabel:'取得済み', missingLabel:'不足', invalidLabel:'破損フレーム', passLabel:'解析回数', restoreReady:'元のファイルを復元しました', downloadRestored:'元のファイルを保存', downloadReceipt:'検証記録を保存', receiptPrivacy:'検証記録にはファイル名・サイズ・SHA-256が含まれ、ファイルを特定できる場合があります。共有前に内容を確認してください。', savedReceipt:'検証記録を保存しました。', helpReceipt:'復元に成功したら「検証記録を保存」でJSONを保存できます。元ファイルのデータは含まず、ファイル名・サイズ・完全なSHA-256と転送情報を記録します。ファイルを特定できる場合があるため、共有前に確認してください。チェックサム一致は暗号化・認証・署名付き証明書ではありません。リセットや別のWebPへの切り替えで現在の結果は消去され、再検証が必要です。', previewUnavailable:'プレビューを表示できません', generatedPreviewFallbackBody:'WebPは生成済みです。保存や復元テストはそのまま利用できます。', restorePreviewFallbackBody:'画像表示に対応していない場合でも、WebPの直接解析はそのまま利用できます。',
           helpCreateTitle:'Animated QRを作る', helpCreate1:'「Animated QRを作る」で1 MiB以下のファイルを選びます。カメラ復元しやすいよう、上限自体を1 MiBにしています。', helpCreate2:'通常は「カメラ優先：1個」「6 fps」がおすすめです。1枚のQRを大きく粗くして、画面撮影で読み取りやすくしています。', helpCreate3:'完成したAnimated WebPを保存します。', helpRestoreTitle:'Animated QRから復元', helpRestore1:'別端末でAnimated QRを表示して「カメラを開始」を押し、QR全体を枠に合わせます。WebPファイルを直接選んで解析することもできます。', helpRestore2:'カメラ読み取りではデータQRをメタデータより先に拾っても仮保存します。メタデータQRも約2秒ごとに再表示されるため、先頭を待つ必要はありません。', helpRestore3:'すべて揃うとSHA-256で検証し、一致した場合だけ元ファイルを保存できます。', helpPrivacyTitle:'プライバシー', helpPrivacyBody:'ファイル、WebP、解析結果はこのブラウザー内だけで処理されます。このアプリは実行時にネットワーク接続しません。', helpNotesTitle:'注意事項', helpNoteEncryption:'生成したAnimated WebPには元ファイルのデータが入っています。暗号化はしていないため、WebPを持つ人は元ファイルを復元できます。', helpNoteSize:'QRを読み取りやすくするため、1 MiB以下の小さなファイル専用です。Animated WebPは元ファイルよりかなり大きくなる場合があります。', helpNoteCodec:'出力はAnimated WebPです。カメラ復元では別端末に表示して読み取れます。WebPファイルを直接解析する場合はImageDecoder対応ブラウザーが必要です。', helpNoteDrops:'QRの読み取りに失敗したフレームがあっても、同じWebPを再解析すると不足分だけ補完できます。', helpOffline:'CRC32で各データブロックを、SHA-256で復元ファイル全体を検証します。ただし欠落訂正や暗号化を行うツールではありません。',
           confirmTitle:'確認', confirmReplace:'現在の生成結果を破棄して別のファイルを選びますか？', confirmResetRestore:'取得済みの復元データをすべて消去しますか？', continueAction:'続ける', resetAction:'リセットする',
           fileTooLarge:'ファイルが大きすぎます。1 MiB以下にしてください。', unsupportedWebP:'このブラウザーではWebP画像を生成できません。別のブラウザーでお試しください。', unsupportedDecoder:'このブラウザーではAnimated WebPのフレーム解析に対応していません。', unsupportedDecoderBody:'Chrome / EdgeなどImageDecoder対応ブラウザーで復元してください。', webpOnly:'Animated WebP（.webp）を選択してください。', dependencyError:'内包ライブラリを読み込めませんでした。ビルドされたHTMLを開いているか確認してください。', readyToGenerate:'生成準備完了', hashing:'ファイルを検証しています…', compressing:'転送量を最適化しています…', recording:'QRフレームを生成しています', finalizing:'Animated WebPを仕上げています…', generationCancelled:'Animated WebP生成をキャンセルしました。', generationFailed:'Animated WebP生成に失敗しました。', noSource:'先にファイルを選択してください。',
-          cameraPreparing:'カメラを準備しています…', cameraSearching:'Animated QRを読み取っています…', cameraPrecollecting:'データを先に取得中 · メタデータ待ち', cameraCollecting:'カメラでデータブロックを取得しています', cameraUnavailable:'この環境ではカメラを使用できません。', cameraError:'カメラを開始できませんでした。ブラウザーのカメラ権限を確認してください。', scanPreparing:'Animated WebPを準備しています…', scanSearching:'Animated QRを解析しています…', scanPrecollecting:'データを先に取得中 · メタデータ待ち', scanCollecting:'データブロックを解析しています', scanComplete:'すべてのチャンクを取得しました。ファイルを検証しています…', scanMissing:'不足チャンクがあります。同じWebPをもう一度解析してください。', scanStopped:'解析を停止しました。取得済みデータは保持しています。', scanFailed:'Animated WebPの解析中にエラーが発生しました。', notOpticalVideo:'Optical FileのAnimated QRを確認できませんでした。', hashMismatch:'SHA-256が一致しません。復元データが破損しています。', verified:'SHA-256一致', resetDone:'復元状態をリセットしました。', savedVideo:'WebPを保存しました。', savedFile:'元のファイルを保存しました。', libraryLoading:'復元機能を準備中…', libraryReady:'準備完了',
+          cameraPreparing:'カメラを準備しています…', cameraSearching:'Animated QRを読み取っています…', cameraPrecollecting:'データを先に取得中 · メタデータ待ち', cameraCollecting:'カメラでデータブロックを取得しています', cameraMissing:'カメラが見つかりません。', cameraMissingHelp:'カメラを接続してやり直すか、保存したWebPを選んでください。',
+          cameraBlocked:'カメラへのアクセスが許可されていません。', cameraBlockedHelp:'ブラウザーや端末のカメラの許可を確認してください。変更できなければ、保存したWebPから復元できます。',
+          cameraInsecure:'このページではカメラを使用できません。', cameraInsecureHelp:'HTTPSでアプリを開き直すか、保存したWebPを選んでください。',
+          cameraUnsupported:'このブラウザーではカメラを利用できません。', cameraUnsupportedHelp:'カメラが使えるブラウザーで開くか、保存したWebPを選んでください。',
+          cameraBusy:'カメラを使用できませんでした。', cameraBusyHelp:'ほかのアプリでカメラを使っている場合は閉じて再試行するか、保存したWebPを選んでください。',
+          cameraError:'カメラを開始できませんでした。', cameraErrorHelp:'再試行するか、保存したWebPを選んでください。', scanPreparing:'Animated WebPを準備しています…', scanSearching:'Animated QRを解析しています…', scanPrecollecting:'データを先に取得中 · メタデータ待ち', scanCollecting:'データブロックを解析しています', scanComplete:'すべてのチャンクを取得しました。ファイルを検証しています…', scanMissing:'不足チャンクがあります。同じWebPをもう一度解析してください。', scanStopped:'解析を停止しました。取得済みデータは保持しています。', scanFailed:'Animated WebPの解析中にエラーが発生しました。', notOpticalVideo:'Optical FileのAnimated QRを確認できませんでした。', hashMismatch:'SHA-256が一致しません。復元データが破損しています。', verified:'SHA-256一致', resetDone:'復元状態をリセットしました。', savedVideo:'WebPを保存しました。', savedFile:'元のファイルを保存しました。', libraryLoading:'復元機能を準備中…', libraryReady:'準備完了',
           videoFileLabel:'Animated WebP', sourceFileLabel:'元ファイル', formatLabel:'形式', sizeLabel:'サイズ'
         },
         en: {
+          compareTitle:"Compare a saved file",
+          compareIntro:"Choose the receipt saved after a restore and the file you have now. The file can have a different name.",
+          compareReceiptLabel:"Verification receipt (.json)",
+          compareFileLabel:"File to compare (up to 1 MiB)",
+          compareChoose:"Choose file", compareEmpty:"No file selected",
+          compareRun:"Compare",
+          compareClear:"Clear selection",
+          compareRecorded:"Name in receipt: ",
+          compareCaution:"This checks the size and SHA-256. A match does not tell you who sent the file or whether the receipt was changed.",
+          compareIdle:"",
+          compareChecking:"Comparing…",
+          compareMatched:"The file matches the receipt.",
+          compareDifferent:"The file does not match the receipt.",
+          compareInvalid:"Not a supported Optical File receipt. Choose the JSON saved after a restore.",
+          compareTooLarge:"Choose a file of 1 MiB or less.",
+          compareReceiptTooLarge:"This receipt is over 16 KiB. Choose the JSON saved after a restore.",
+          compareReadError:"The comparison could not finish on this device. Select the files again and retry.",
+          helpCompare:"To check a file later, open Restore from Animated QR, then Compare a saved file. Select the receipt JSON and the file and choose Compare. Renaming the file does not affect the check. Selections and results are not saved.",
+          helpCameraFallback:'If no camera is found or access is blocked, choose the saved WebP instead. Direct analysis requires a browser with ImageDecoder support.',
+          introTitle:'Make an animated QR from a file', introBody:'Save it as a WebP, then scan it with another device’s camera or open the WebP to restore the file.', createHint:'Show the animation fullscreen before scanning it from another device.',
           animatedPreviewLabel:'Animation to save', stillPreviewLabel:'Last frame (still image)', modeLabel:'Task', appInfoTitle:'App info', versionLabel:'Version', licenseLabel:'License', buildLabel:'Built', helpTitle:'How to use & notes', close:'Close', localBadge:'Fully local processing',
-          createTab:'Create Animated QR', restoreTab:'Restore from Animated QR', sourceDropTitle:'Choose a file', sourceDropBody:'or drop it here · up to 1 MiB', replaceFile:'Choose another file', layoutLabel:'Transport mode', fastMode:'Faster · 4 QR / frame', compatMode:'Camera-first · 1 QR / frame', fpsLabel:'Frame rate', chunksLabel:'Data blocks', framesLabel:'Data frames', durationLabel:'Estimated time', outputLabel:'Est. WebP size', largeSourceWarning:'Over 512 KiB, the frame count grows quickly. To keep QR codes easier to scan, this tool is limited to 1 MiB.', generate:'Generate Animated WebP', cancel:'Cancel', videoReady:'Animated QR created', downloadVideo:'Save WebP', fullscreenQr:'Show QR fullscreen', testRestore:'Test restore this WebP', cameraTitle:'Scan with camera', cameraBody:'Fit the entire QR on the other screen inside the camera guide.', startCamera:'Start camera', stopCamera:'Stop camera', cameraAlign:'Fit the whole QR inside the guide', exposureLabel:'Exposure', exposureHint:'If the screen blooms or washes out, move this left to reduce overexposure.', orWebp:'Or use a WebP file', videoDropTitle:'Choose an Animated WebP', videoDropBody:'or drop it here · .webp', replaceVideo:'Choose another WebP', scanSpeedLabel:'Scan speed', scanReliable:'Reliable · 1×', scanFast:'Fast · 2×', scanTurbo:'Turbo · 3×', decodeModeBody:'Frames are decoded directly without waiting for animation playback.', startScan:'Analyze WebP', stopScan:'Stop', resetRestore:'Reset restore state', acceptedLabel:'Accepted', missingLabel:'Missing', invalidLabel:'Invalid frames', passLabel:'Scan passes', restoreReady:'Original file restored', downloadRestored:'Save original file', downloadReceipt:'Save verification receipt', receiptPrivacy:'The receipt includes the filename, size and SHA-256, which may identify the file. Review it before sharing.', savedReceipt:'Verification receipt saved.', helpReceipt:'After a successful restore, save a JSON verification receipt with the output filename, size, complete SHA-256 and compact transport details. It contains no file contents, but the metadata may identify the file: review it before sharing. A matching checksum is not encryption, authentication or a signed certificate. Resetting or choosing another WebP clears the current result and requires verification again.', previewUnavailable:'Preview unavailable', generatedPreviewFallbackBody:'The WebP was generated successfully. Saving and restore testing are still available.', restorePreviewFallbackBody:'Even if the image preview is unavailable, direct WebP analysis can still be used.',
+          createTab:'Create Animated QR', restoreTab:'Restore from Animated QR', sourceDropTitle:'Choose a file', sourceDropBody:'or drop it here · up to 1 MiB', replaceFile:'Choose another file', layoutLabel:'Transport mode', fastMode:'Faster · 4 QR / frame', compatMode:'Camera-first · 1 QR / frame', fpsLabel:'Frame rate', chunksLabel:'Data blocks', framesLabel:'Data frames', durationLabel:'Estimated time', outputLabel:'Est. WebP size', largeSourceWarning:'Over 512 KiB, the frame count grows quickly. To keep QR codes easier to scan, this tool is limited to 1 MiB.', generate:'Generate Animated WebP', cancel:'Cancel', videoReady:'Animated QR created', downloadVideo:'Save WebP', fullscreenQr:'Show QR fullscreen', testRestore:'Test restore this WebP', cameraTitle:'Scan with camera', cameraBody:'Fit the entire QR on the other screen inside the camera guide.', startCamera:'Start camera', stopCamera:'Stop camera', cameraAlign:'Fit the whole QR inside the guide', exposureLabel:'Exposure', exposureHint:'If the screen blooms or washes out, move this left to reduce overexposure.', orWebp:'Or use a saved WebP (no camera needed)', videoDropTitle:'Choose an Animated WebP', videoDropBody:'or drop it here · .webp', replaceVideo:'Choose another WebP', scanSpeedLabel:'Scan speed', scanReliable:'Reliable · 1×', scanFast:'Fast · 2×', scanTurbo:'Turbo · 3×', decodeModeBody:'Frames are decoded directly without waiting for animation playback.', startScan:'Analyze WebP', stopScan:'Stop', resetRestore:'Reset restore state', acceptedLabel:'Accepted', missingLabel:'Missing', invalidLabel:'Invalid frames', passLabel:'Scan passes', restoreReady:'Original file restored', downloadRestored:'Save original file', downloadReceipt:'Save verification receipt', receiptPrivacy:'The receipt includes the filename, size and SHA-256, which may identify the file. Review it before sharing.', savedReceipt:'Verification receipt saved.', helpReceipt:'After a successful restore, save a JSON verification receipt with the output filename, size, complete SHA-256 and compact transport details. It contains no file contents, but the metadata may identify the file: review it before sharing. A matching checksum is not encryption, authentication or a signed certificate. Resetting or choosing another WebP clears the current result and requires verification again.', previewUnavailable:'Preview unavailable', generatedPreviewFallbackBody:'The WebP was generated successfully. Saving and restore testing are still available.', restorePreviewFallbackBody:'Even if the image preview is unavailable, direct WebP analysis can still be used.',
           helpCreateTitle:'Create Animated QR', helpCreate1:'Choose a file up to 1 MiB. The hard limit is 1 MiB so the QR codes stay easier to scan with a camera.', helpCreate2:'For camera restore, use “Camera-first · 1 QR / frame” at 6 fps. A single larger, lower-density QR is much easier to scan from another screen.', helpCreate3:'Save the completed Animated WebP.', helpRestoreTitle:'Restore from Animated QR', helpRestore1:'On another device, display the Animated QR, start the camera, and align the whole QR carrier with the guide. You can also select the WebP file directly.', helpRestore2:'Camera restore keeps valid data blocks even before metadata is seen. Metadata is repeated about every two seconds, so you do not need to wait for the animation to loop back to the start.', helpRestore3:'When all chunks are present, SHA-256 is checked and the file can be saved only after a match.', helpPrivacyTitle:'Privacy', helpPrivacyBody:'Files, WebP images, and decoded data are processed only inside this browser. The app makes no runtime network connection.', helpNotesTitle:'Notes', helpNoteEncryption:'The generated Animated WebP contains the source data. It is not encrypted, so anyone with the WebP can reconstruct the file.', helpNoteSize:'The Animated WebP can be much larger than the source. This tool is intended for small files.', helpNoteCodec:'The output format is Animated WebP. Camera restore scans it from another device. Direct WebP file analysis requires ImageDecoder support.', helpNoteDrops:'If a QR frame is missed, scan the same WebP again to fill only the missing blocks.', helpOffline:'CRC32 checks each data block and SHA-256 verifies the final file. This is not an erasure-correction or encryption tool.',
           confirmTitle:'Confirm', confirmReplace:'Discard the current generated result and choose another source file?', confirmResetRestore:'Delete all chunks collected for the current restore session?', continueAction:'Continue', resetAction:'Reset',
           fileTooLarge:'The file is too large. Please keep it at 1 MiB or below.', unsupportedWebP:'This browser cannot encode WebP images.', unsupportedDecoder:'Animated WebP frame decoding is not supported in this browser.', unsupportedDecoderBody:'Use a browser with ImageDecoder support such as Chrome or Edge.', webpOnly:'Choose an Animated WebP (.webp) file.', dependencyError:'The embedded libraries could not be loaded. Make sure you opened the built HTML.', readyToGenerate:'Ready to generate', hashing:'Verifying the source file…', compressing:'Optimizing transfer size…', recording:'Generating QR frames', finalizing:'Finalizing Animated WebP…', generationCancelled:'Animated WebP generation cancelled.', generationFailed:'Animated WebP generation failed.', noSource:'Choose a source file first.',
-          cameraPreparing:'Preparing camera…', cameraSearching:'Scanning the Animated QR…', cameraPrecollecting:'Collecting data first · waiting for metadata', cameraCollecting:'Collecting data blocks from the camera', cameraUnavailable:'Camera access is not available in this environment.', cameraError:'Could not start the camera. Check the browser camera permission.', scanPreparing:'Preparing Animated WebP…', scanSearching:'Scanning the Animated QR…', scanPrecollecting:'Collecting data first · waiting for metadata', scanCollecting:'Decoding data blocks', scanComplete:'All chunks received. Verifying the file…', scanMissing:'Some chunks are missing. Scan the same WebP again.', scanStopped:'Scan stopped. Accepted chunks are retained.', scanFailed:'An error occurred while scanning the Animated WebP.', notOpticalVideo:'No Optical File Animated QR metadata was detected.', hashMismatch:'SHA-256 did not match. The reconstructed data is damaged.', verified:'SHA-256 matched', resetDone:'Restore state reset.', savedVideo:'Animated WebP saved.', savedFile:'Original file saved.', libraryLoading:'Preparing restore support…', libraryReady:'Ready',
+          cameraPreparing:'Preparing camera…', cameraSearching:'Scanning the Animated QR…', cameraPrecollecting:'Collecting data first · waiting for metadata', cameraCollecting:'Collecting data blocks from the camera', cameraMissing:'No camera found.', cameraMissingHelp:'Connect a camera and try again, or choose the saved WebP.',
+          cameraBlocked:'Camera access is blocked.', cameraBlockedHelp:'Check your browser and device camera permissions. If you can’t change them, use the saved WebP.',
+          cameraInsecure:'This page can’t use the camera.', cameraInsecureHelp:'Reopen the app over HTTPS or choose the saved WebP.',
+          cameraUnsupported:'Camera access is unavailable in this browser.', cameraUnsupportedHelp:'Open the app in a browser that supports camera access or choose the saved WebP.',
+          cameraBusy:'The camera couldn’t be accessed.', cameraBusyHelp:'If another app is using the camera, close it and try again, or choose the saved WebP.',
+          cameraError:'Couldn’t start the camera.', cameraErrorHelp:'Try again or choose the saved WebP.', scanPreparing:'Preparing Animated WebP…', scanSearching:'Scanning the Animated QR…', scanPrecollecting:'Collecting data first · waiting for metadata', scanCollecting:'Decoding data blocks', scanComplete:'All chunks received. Verifying the file…', scanMissing:'Some chunks are missing. Scan the same WebP again.', scanStopped:'Scan stopped. Accepted chunks are retained.', scanFailed:'An error occurred while scanning the Animated WebP.', notOpticalVideo:'No Optical File Animated QR metadata was detected.', hashMismatch:'SHA-256 did not match. The reconstructed data is damaged.', verified:'SHA-256 matched', resetDone:'Restore state reset.', savedVideo:'Animated WebP saved.', savedFile:'Original file saved.', libraryLoading:'Preparing restore support…', libraryReady:'Ready',
           videoFileLabel:'Animated WebP', sourceFileLabel:'Source file', formatLabel:'Format', sizeLabel:'Size'
         }
       };
@@ -601,6 +717,7 @@
       let scanning = false;
       let scanToken = 0;
       let cameraStream = null;
+      let cameraStartRequest = null;
       let cameraRunning = false;
       let cameraScanBusy = false;
       let cameraFrameHandle = 0;
@@ -671,7 +788,7 @@
       }
       function setMode(mode) {
         const create = mode === 'create';
-        if (create && cameraRunning) stopCamera({ keepStatus:true });
+        if (create && (cameraRunning || cameraStartRequest)) stopCamera({ keepStatus:true });
         $('#createTab').setAttribute('aria-selected', String(create)); $('#restoreTab').setAttribute('aria-selected', String(!create));
         $('#createTab').tabIndex = create ? 0 : -1; $('#restoreTab').tabIndex = create ? -1 : 0;
         $('#createPanel').hidden = !create; $('#restorePanel').hidden = create;
@@ -712,8 +829,8 @@
         $('#generateButton').disabled = !sourceFile || !librariesReady || generating;
       }
       function updateRestoreControls() {
-        $('#scanButton').disabled = !restoreVideoFile || !librariesReady || scanning || cameraRunning;
-        $('#startCameraButton').disabled = !librariesReady || cameraRunning || scanning;
+        $('#scanButton').disabled = !restoreVideoFile || !librariesReady || scanning || cameraRunning || Boolean(cameraStartRequest);
+        $('#startCameraButton').disabled = !librariesReady || cameraRunning || scanning || Boolean(cameraStartRequest);
         $('#stopCameraButton').hidden = !cameraRunning;
         $('#resetRestoreButton').disabled = !restoreState.meta && restoreState.accepted === 0;
         $('#downloadRestoredButton').disabled = !verifiedRestore;
@@ -1214,24 +1331,27 @@
       }
       function clampNumber(value,min,max){ return Math.min(max,Math.max(min,value)); }
       async function applyCameraExposure(value) {
-        if (!cameraTrack?.applyConstraints) return;
+        const track = cameraTrack;
+        if (!track?.applyConstraints) return;
         try {
-          await cameraTrack.applyConstraints({ advanced:[{ exposureCompensation:Number(value) }] });
-          $('#exposureValue').textContent = Number(value).toFixed(1);
+          await track.applyConstraints({ advanced:[{ exposureCompensation:Number(value) }] });
+          if (cameraTrack === track) $('#exposureValue').textContent = Number(value).toFixed(1);
         } catch (error) { console.info('Exposure compensation is unavailable.', error); }
       }
       async function tuneCameraForScreen() {
         cameraTrack = cameraStream?.getVideoTracks?.()[0] || null;
         const tuning = $('#cameraTuning');
         tuning.hidden = true;
-        if (!cameraTrack) return;
+        const track = cameraTrack;
+        if (!track) return;
         try {
-          const capabilities = cameraTrack.getCapabilities?.() || {};
+          const capabilities = track.getCapabilities?.() || {};
           const advanced = {};
           if (Array.isArray(capabilities.focusMode) && capabilities.focusMode.includes('continuous')) advanced.focusMode = 'continuous';
           if (Array.isArray(capabilities.exposureMode) && capabilities.exposureMode.includes('continuous')) advanced.exposureMode = 'continuous';
           if (Array.isArray(capabilities.whiteBalanceMode) && capabilities.whiteBalanceMode.includes('continuous')) advanced.whiteBalanceMode = 'continuous';
-          if (Object.keys(advanced).length) await cameraTrack.applyConstraints({ advanced:[advanced] });
+          if (Object.keys(advanced).length) await track.applyConstraints({ advanced:[advanced] });
+          if (cameraTrack !== track) return;
           const range = capabilities.exposureCompensation;
           if (range && Number.isFinite(range.min) && Number.isFinite(range.max)) {
             const slider = $('#exposureSlider');
@@ -1244,46 +1364,82 @@
           }
         } catch (error) { console.info('Camera tuning skipped.', error); }
       }
+      function showCameraFeedback(titleKey, textKey = '', isError = false) {
+        const feedback = $('#cameraFeedback');
+        const message = feedback.firstElementChild;
+        for (const [id, key] of [['#cameraFeedbackTitle', titleKey], ['#cameraFeedbackText', textKey]]) {
+          const el = $(id);
+          if (key) el.dataset.i18n = key;
+          else delete el.dataset.i18n;
+          el.textContent = key ? t(key) : '';
+        }
+        $('#cameraFeedbackText').hidden = !textKey;
+        message.toggleAttribute('data-error', isError);
+        message.hidden = !titleKey;
+      }
+      function cameraFailureKey(error) {
+        switch (error?.name) {
+          case 'NotFoundError': case 'DevicesNotFoundError': return 'cameraMissing';
+          case 'NotAllowedError': case 'PermissionDeniedError': case 'SecurityError': return 'cameraBlocked';
+          case 'NotReadableError': case 'TrackStartError': return 'cameraBusy';
+          default: return 'cameraError';
+        }
+      }
       async function startCamera() {
-        if (cameraRunning || scanning || !librariesReady) return;
-        if (!navigator.mediaDevices?.getUserMedia) {
-          $('#restoreStatus').hidden = false;
-          $('#restoreStatusTitle').textContent = t('cameraUnavailable');
-          $('#restoreStatusText').textContent = '';
+        if (cameraRunning || cameraStartRequest || scanning || !librariesReady) return;
+        if (typeof navigator.mediaDevices?.getUserMedia !== 'function') {
+          const key = window.isSecureContext ? 'cameraUnsupported' : 'cameraInsecure';
+          showCameraFeedback(key, key + 'Help', true);
           return;
         }
+        // A permission prompt can finish after leaving this pane. Do not attach that stream.
+        const request = {};
+        cameraStartRequest = request;
+        updateRestoreControls();
+        showCameraFeedback('cameraPreparing');
+        let acquiring = true;
         try {
-          $('#restoreStatus').hidden = false;
-          $('#restoreStatusTitle').textContent = t('cameraPreparing');
-          $('#restoreStatusText').textContent = '';
-          cameraStream = await navigator.mediaDevices.getUserMedia({
+          const stream = await navigator.mediaDevices.getUserMedia({
             audio:false,
             video:{ facingMode:{ ideal:'environment' }, width:{ ideal:1920 }, height:{ ideal:1080 } }
           });
+          if (cameraStartRequest !== request) {
+            stream.getTracks().forEach(track => track.stop());
+            return;
+          }
+          acquiring = false;
+          cameraStream = stream;
           const video = $('#cameraVideo');
-          video.srcObject = cameraStream;
+          video.srcObject = stream;
           await video.play();
+          if (cameraStartRequest !== request) return;
           await tuneCameraForScreen();
+          if (cameraStartRequest !== request) return;
+          cameraStartRequest = null;
           cameraRunning = true;
           cameraScanBusy = false;
           restoreState.passes += 1;
           $('#cameraStage').hidden = false;
+          showCameraFeedback('');
+          $('#restoreStatus').hidden = false;
           $('#restoreStatusTitle').textContent = restoreState.provisionalChunks.size ? t('cameraPrecollecting') : t('cameraSearching');
           $('#restoreStatusText').textContent = t('cameraAlign');
           updateRestoreStatus();
           updateRestoreControls();
           scheduleCameraFrame();
         } catch (error) {
-          console.error(error);
+          if (cameraStartRequest !== request) return;
+          const key = acquiring ? cameraFailureKey(error) : 'cameraError';
           stopCamera({ keepStatus:true });
-          $('#restoreStatus').hidden = false;
-          $('#restoreStatusTitle').textContent = t('cameraError');
-          $('#restoreStatusText').textContent = error?.message || '';
+          showCameraFeedback(key, key + 'Help', true);
         }
       }
       function stopCamera({ keepStatus = false } = {}) {
+        if (cameraStartRequest || cameraRunning) showCameraFeedback('');
+        cameraStartRequest = null;
         cameraRunning = false;
         cameraScanBusy = false;
+        clearTimeout(exposureApplyTimer);
         cameraTrack = null;
         $('#cameraTuning').hidden = true;
         const video = $('#cameraVideo');
@@ -1309,7 +1465,7 @@
       }
 
       async function startScan(){
-        if(!restoreVideoFile||scanning||cameraRunning||!librariesReady)return; if(!('ImageDecoder'in window)){ $('#restoreStatus').hidden=false;$('#restoreStatusTitle').textContent=t('unsupportedDecoder');$('#restoreStatusText').textContent=t('unsupportedDecoderBody');return; }
+        if(!restoreVideoFile||scanning||cameraRunning||cameraStartRequest||!librariesReady)return; showCameraFeedback(''); if(!('ImageDecoder'in window)){ $('#restoreStatus').hidden=false;$('#restoreStatusTitle').textContent=t('unsupportedDecoder');$('#restoreStatusText').textContent=t('unsupportedDecoderBody');return; }
         scanning=true;const token=++scanToken;restoreState.passes+=1;updateRestoreStatus();$('#scanButton').disabled=true;$('#stopScanButton').hidden=false;updateRestoreControls();$('#restoreStatus').hidden=false;$('#restoreStatusTitle').textContent=restoreState.meta?t('scanCollecting'):(restoreState.provisionalChunks.size?t('scanPrecollecting'):t('scanSearching'));$('#restoreStatusText').textContent=restoreVideoFile.name;
         try{
           const data=await restoreVideoFile.arrayBuffer(); const decoder=new ImageDecoder({data,type:'image/webp'});activeDecoder=decoder;await decoder.tracks.ready;const track=decoder.tracks.selectedTrack,frameCount=track?.frameCount||0;if(!frameCount)throw new Error('Animated WebP frames were not found.'); const frameCanvas=$('#scanCanvas'),ctx=frameCanvas.getContext('2d',{willReadFrequently:true});
@@ -1336,6 +1492,81 @@
           librariesReady = true; $('#generateStatus').hidden = true; updateSourceCard(); updateVideoCard();
         } catch (error) { console.error(error); librariesReady = false; $('#generateStatus').hidden = false; $('#generateStatusTitle').textContent = t('dependencyError'); $('#generateStatusText').textContent = error?.message || ''; $('#recordingWarning').hidden = false; $('#recordingWarning').textContent = t('dependencyError'); }
       }
+
+      // Receipt import is separate from the restore result. Nothing is written to storage.
+      const RECEIPT_LIMIT_BYTES = 16 * 1024;
+      function parseComparisonReceipt(text) {
+        let doc;
+        try { doc = JSON.parse(text); } catch { return null; }
+        const file = doc?.file, tr = doc?.transport;
+        if (doc?.schemaVersion !== 1 || doc.app?.name !== APP_CONFIG.name ||
+            typeof doc.app.version !== 'string' || !doc.app.version.trim() ||
+            doc.verification?.algorithm !== 'SHA-256' || doc.verification.status !== 'matched' ||
+            typeof file?.name !== 'string' || !file.name.trim() ||
+            !Number.isSafeInteger(file.sizeBytes) || file.sizeBytes < 0 || file.sizeBytes > MAX_SOURCE_BYTES ||
+            typeof file.sha256 !== 'string' || file.sha256.length !== 64 || !/^[a-f0-9]{64}$/i.test(file.sha256) ||
+            !['none','gzip'].includes(tr?.compression) || !Number.isSafeInteger(tr.sizeBytes) ||
+            tr.sizeBytes < 0 || tr.sizeBytes > MAX_SOURCE_BYTES + 65536 ||
+            (tr.compression === 'none' && tr.sizeBytes !== file.sizeBytes) ||
+            !Number.isSafeInteger(tr.blockCount) || tr.blockCount < 1 || tr.blockCount > 20000) return null;
+        return { name:file.name, size:file.sizeBytes, hash:file.sha256.toLowerCase() };
+      }
+
+      function initReceiptComparison() {
+        const details = $('#receiptCompare'), receiptInput = $('#compareReceiptInput'), fileInput = $('#compareFileInput');
+        const run = $('#compareRun'), clear = $('#compareClear'), status = $('#compareStatus');
+        let sequence = 0;
+        function show(state, name = '') {
+          status.dataset.state = state;
+          const key = 'compare' + state[0].toUpperCase() + state.slice(1);
+          const message = $('#compareMessage');
+          message.dataset.i18n = key;
+          message.textContent = t(key);
+          $('#compareNameLine').hidden = !name;
+          $('#compareRecordedName').textContent = name;
+          run.disabled = !receiptInput.files.length || !fileInput.files.length || state === 'checking';
+          clear.disabled = !receiptInput.files.length && !fileInput.files.length;
+        }
+        function updateFileLabel(input, label) {
+          const file = input.files[0];
+          if (file) { delete label.dataset.i18n; label.textContent = file.name; }
+          else { label.dataset.i18n = 'compareEmpty'; label.textContent = t('compareEmpty'); }
+        }
+        function invalidate() {
+          sequence++;
+          updateFileLabel(receiptInput, $('#compareReceiptName'));
+          updateFileLabel(fileInput, $('#compareFileName'));
+          show('idle');
+        }
+        function clearSelections() { receiptInput.value = ''; fileInput.value = ''; invalidate(); }
+        receiptInput.addEventListener('change', invalidate);
+        fileInput.addEventListener('change', invalidate);
+        clear.addEventListener('click', () => { clearSelections(); receiptInput.focus(); });
+        details.addEventListener('toggle', () => { if (!details.open) clearSelections(); });
+        window.addEventListener('pagehide', clearSelections);
+        run.addEventListener('click', async () => {
+          const receipt = receiptInput.files[0], file = fileInput.files[0];
+          if (!receipt || !file || !details.open || status.dataset.state === 'checking') return;
+          const mySequence = ++sequence;
+          const current = () => mySequence === sequence && details.open &&
+            receiptInput.files[0] === receipt && fileInput.files[0] === file;
+          if (receipt.size > RECEIPT_LIMIT_BYTES) { show('receiptTooLarge'); return; }
+          if (file.size > MAX_SOURCE_BYTES) { show('tooLarge'); return; }
+          show('checking');
+          try {
+            const info = parseComparisonReceipt(await receipt.text());
+            if (!current()) return;
+            if (!info) { show('invalid'); return; }
+            if (info.size !== file.size) { show('different', info.name); return; }
+            const bytes = await file.arrayBuffer();
+            if (!current()) return;
+            const hash = await sha256Hex(bytes);
+            if (current()) show(hash === info.hash ? 'matched' : 'different', info.name);
+          } catch { if (current()) show('readError'); }
+        });
+        clearSelections();
+      }
+      initReceiptComparison();
 
       attachPreviewHandlers('generated');
       attachPreviewHandlers('restore');

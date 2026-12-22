@@ -27,6 +27,8 @@ The default playback rate is 6 fps. Generation does not wait for real-time playb
 4. When a repeated metadata QR is detected, merge the already-collected blocks into the active transfer.
 5. Stop automatically once all chunks are present and SHA-256 verifies.
 
+Camera start is always user-initiated. When the browser reports that no camera was found, permission or policy blocks access, hardware cannot be read, or secure context/browser support is missing, show localized next steps inline next to the camera control without exposing a raw browser error. A camera start or playback error does not disable the saved-WebP path. While awaiting camera startup, prevent duplicate starts and concurrent WebP analysis; leaving Restore or the page invalidates that attempt, and a stream returned after cancellation is stopped before it reaches the video element.
+
 ### WebP file (secondary)
 
 1. Load the Animated WebP locally.
@@ -47,7 +49,11 @@ The explicit receipt download is `<sanitized-output-name>.verification.json`, UT
 - `verification`: `algorithm: "SHA-256"`, `status: "matched"`
 - `transport`: `compression`, `sizeBytes`, and `blockCount`
 
-No source bytes, QR payloads, session IDs, paths, camera data, timestamps or history are included. Repeated exports are deterministic; language changes affect UI only. Metadata can identify a file, so the result and help warn users to review before sharing. A checksum match is not encryption, authentication or a signed certificate. No receipt import, clipboard, storage, network or permission is added.
+No source bytes, QR payloads, session IDs, paths, camera data, timestamps or history are included. Repeated exports are deterministic; language changes affect UI only. Metadata can identify a file, so the result and help warn users to review before sharing. A checksum match is not encryption, authentication or a signed certificate. Receipt export does not add clipboard, storage, network access or permissions.
+
+### Compare with a saved verification receipt
+
+The secondary **Compare a saved file** action in Restore is available in a fresh session without a camera, generated WebP, or successful restore. Accept a supported Optical File schema version 1 JSON receipt up to 16 KiB and a user-selected file up to 1 MiB, including empty files. Validate the receipt before displaying a result. Compare the selected file’s actual byte count and SHA-256 with the receipt; do not require that the filename matches. Report match, mismatch, or an input/analysis error distinctly in both languages. Replacing or clearing inputs invalidates the displayed result and any pending comparison. Never persist selected contents or results. A match does not authenticate the sender, validate the origin of the receipt, or assert that the contents are safe.
 
 ### Regression coverage
 
@@ -79,6 +85,6 @@ The default carrier uses one lower-density QR per frame on a low-luminance gray 
 
 ## Shared phone layout
 
-The app title, language switch and Help occupy the sticky header in both languages; the version is not part of the title. The Create/Restore tabs start the work area, with the existing local-processing shield on the right on desktop. Do not remove the native file pickers on mobile. Empty pickers show a drop affordance and keyboard focus; selected files show a replace control and still accept replacement drops. Show estimates only after source selection. File status and result warnings remain at the point of use.
+The app title, language switch and Help occupy the sticky header in both languages; the version is not part of the title. A compact introduction explains the small-file to animated WebP flow and the two recovery methods before the Create/Restore tabs. The local-processing shield stays on the right on desktop. Do not remove the native file pickers on mobile. Empty pickers show a drop affordance and keyboard focus; selected files show a replace control and still accept replacement drops. Show estimates only after source selection. File status and result warnings remain at the point of use.
 
 The tab list has one entry in the tab sequence. Left/Right and Home/End focus a tab; Enter/Space selects it. Merely browsing the tabs does not switch modes or stop the camera. Both Help and the desktop footer show the configured version. Help also shows MIT and the build manifest’s actual generation time in UTC. The desktop footer links to the source; hide the footer at 540px and below.

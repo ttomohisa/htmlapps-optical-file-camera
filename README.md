@@ -60,6 +60,8 @@ Python, Node.js, and a local web server are not required. The builder uses Windo
 
 ### Finding your way around
 
+Optical File turns a small file into a QR animation saved as a WebP. On another device, scan the animation with a camera; if you already have the WebP, open it in the app to recover the original without a camera.
+
 Start in **Create Animated QR** and choose or drop a file. The selected file and its estimates appear in place of the empty picker. Use **Restore from Animated QR** for either a camera or an existing WebP. With a keyboard, focus a tab, use ←/→ or Home/End to move, then Enter or Space to switch. Moving focus alone does not stop the camera.
 
 Use **?** for instructions, privacy notes, and **App info** (version, MIT license and the build’s UTC timestamp). Close Help with ×, Esc or the backdrop. **EN/JA** changes language without discarding the selected file. On desktop the footer also shows the version and repository link.
@@ -84,6 +86,8 @@ The app may gzip the source before QR encoding when compression produces a meani
 6. Leave the animation in view until all blocks are collected and verification finishes.
 7. Save the reconstructed file.
 
+If the camera is missing, blocked, busy or unsupported, check the message next to **Start camera**. You can still choose a saved WebP below it in a browser that supports direct analysis.
+
 The scanner can keep CRC-valid data blocks even before metadata is detected. Metadata is inserted repeatedly, so you do not need to wait for the animation to return to its first frame.
 
 ### Restore directly from the WebP
@@ -100,6 +104,12 @@ Direct Animated WebP analysis uses the browser `ImageDecoder` API. If the curren
 After a successful restore, choose **Save verification receipt** beside **Save original file**. The `.verification.json` file records the sanitized output filename, actual size, full verified SHA-256, app version, compression and compact transport counts. Both downloads refer to the same verified result. Reset or choosing another WebP clears it; unfinished checks cannot revive the previous result.
 
 The receipt contains no file contents, QR data, camera data, session ID or history. Its filename and hash may still identify the file, so review it before sharing. A matching checksum is not encryption, authentication or a signed certificate. Receipts are created locally only when requested and are not retained by the app.
+
+### Compare a saved file later
+
+In **Restore from Animated QR**, open **Compare a saved file**. Choose the file and an Optical File v1 verification receipt (.verification.json), then compare. No camera, WebP or previous restore session is needed. The app compares the current byte count and SHA-256 with the receipt; renaming does not affect the result.
+
+A match does not prove who sent the file or that the receipt itself is trustworthy. Obtain the receipt from a source you trust. The receipt can be up to 16 KiB and the file up to 1 MiB. These choices and results stay in the browser session and are not saved by the app.
 
 ## Camera scanning tips
 

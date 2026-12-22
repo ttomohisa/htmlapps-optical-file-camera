@@ -5,6 +5,8 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
+const {installCameraFixture,exerciseCameraGuide}=require('./camera-guidance.browser.cjs');
+const {installCompareFixture,exerciseReceiptCompare}=require('./receipt-compare.browser.cjs');
 const config = require(path.resolve('app.config.json'));
 const {randomBytes}=require('node:crypto');
 
@@ -68,6 +70,7 @@ async function verify(file,width,language) {
   page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text());});
   page.on('request',r=>{if(/^https?:/.test(r.url()))network.push(r.url());});
   const el=id=>page.locator('#'+id);
+  await installCameraFixture(page); await installCompareFixture(page);
   try {
     await page.goto(pathToFileURL(path.resolve(file)).href);
     await el('createTab').waitFor(); await page.waitForFunction(()=>!document.querySelector('#startCameraButton').disabled);
@@ -75,6 +78,7 @@ async function verify(file,width,language) {
     assert.ok(await el('generateButton').isDisabled()); assert.ok(await el('downloadReceiptButton').isDisabled());
     assert.equal(await page.locator('body > footer').isVisible(),width>540);
     await checkDialogs(page);
+    await exerciseCameraGuide(page,language);
     assert.ok(!/v\d+\.\d+\.\d+/i.test(await page.locator('header').first().innerText()),'no version in header');
     await el('helpButton').click();
     assert.equal((await el('helpVersion').innerText()).trim(),'v'+config.version);
@@ -143,6 +147,7 @@ async function verify(file,width,language) {
     await el('languageButton').click();
     await el('resetRestoreButton').click();await el('appConfirmOk').click();assert.ok(await el('downloadRestoredButton').isDisabled());
     assert.deepEqual(await restore(page,webp.bytes),first);
+    await exerciseReceiptCompare(page,{receipt:first,source,language});
     await page.reload();await el('createTab').waitFor();assert.equal(await page.locator('html').getAttribute('lang'),language);
     assert.ok(await el('generateButton').isDisabled());assert.ok(await el('downloadRestoredButton').isDisabled());
     assert.deepEqual(network,[]);assert.deepEqual(errors,[]);
