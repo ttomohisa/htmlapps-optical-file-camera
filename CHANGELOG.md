@@ -1,11 +1,13 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
-- Hide only the informational page footer at the existing 540px phone breakpoint. Preserve functional controls, header version, privacy distinctions, and all other responsive boundaries. The equivalent English local-processing badge reads `Fully local processing`.
-
-
-- Clarify Japanese and English help by removing internal layout, implementation, and audit commentary while preserving usage guidance and cautions.
+- Put one brief explanation before Send/Receive. Keep the size limit in the Send picker and show the camera and saved-WebP choices where they are used in Receive.
+- Explain camera startup failures next to the camera control and point to WebP restore. Prevent delayed camera startup from attaching a stream after leaving Restore.
+- Compare a saved file with a version 1 verification receipt without restoring again. The check is local and does not authenticate the sender.
+- Give the picker and transfer options visible keyboard focus, add keyboard navigation to the tabs, and increase touch targets without changing the QR formats, limits or receipt schema.
+- Use the shared Browser Kitty About this app disclosure in Help for version, license, libraries and actual UTC build time. The desktop footer shows the version and source link; the compact mobile view omits the footer.
+- Package both HTML variants, the ZIP and checksums for a version-increasing merge to main; Pages remains a separate deployment.
 
 ## 1.0.4 - 2026-10-11
 

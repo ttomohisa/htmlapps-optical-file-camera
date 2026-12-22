@@ -40,7 +40,7 @@ function harness() {
     URL:{ createObjectURL(blob){ urls.push(blob); return `blob:synthetic-${urls.length}`; }, revokeObjectURL:url=>revoked.push(url) },
     window:{CompressionStream,DecompressionStream},
     crypto:{subtle:{digest:async (...args)=>{ const result = await webcrypto.subtle.digest(...args); const g=digestGate; if(g){digestGate=null;await g.wait();} return result; }},getRandomValues:a=>webcrypto.getRandomValues(a)},
-    language:'en',librariesReady:true,restoreVideoFile:null,restoreVideoUrl:'',cameraRunning:false,scanning:false,scanToken:0,restoreUiPending:false,
+    language:'en',librariesReady:true,restoreVideoFile:null,restoreVideoUrl:'',cameraRunning:false,cameraStartRequest:null,scanning:false,scanToken:0,restoreUiPending:false,
     configureScanSpeedOptions(){}, updateVideoCard(){}, setPreviewState(){}, AppConfirm:{ask:async()=>true},showToast(){}, t:x=>x,formatBytes:x=>String(x),downloadBlob:(blob,filename)=>downloads.push({blob,filename}),stopCamera(){throw new Error('Camera must not be used');}
   });
   vm.runInContext(runtime + `\nglobalThis.api={ createMetaPayload,createDataPayload,parsePayload,acceptPayload,crc32,hex8,verifyRestore,resetRestoreState,selectRestoreVideo,gzipBytes,utf8ToBase64Url, base64UrlEncode, state:restoreState, result:()=>typeof verifiedRestore==='undefined'?restoredBlob:verifiedRestore,blob:()=>typeof verifiedRestore==='undefined'?restoredBlob:verifiedRestore?.blob||null};`, context);
@@ -200,8 +200,10 @@ test('local-processing badge is accurate and Japanese fallback matches the trans
   assert.equal(vm.runInContext("t('localBadge')",h.context),'Fully local processing');
   assert.match(source,/connect-src 'none'/);
 });
-test('static header fallback matches the configured patch and localized target action',()=>{
-  assert.match(source,new RegExp(`id="versionBadge">v${config.version.replaceAll('.','\\.')}</span>`));
+test('header omits the version; Help exposes release metadata and the language action is localized',()=>{
+  const header=source.match(/<header\b[^>]*>[\s\S]*?<\/header>/)[0];
+  assert.doesNotMatch(header,/versionBadge|v\d+\.\d+\.\d+/);
+  for(const id of ['helpVersion','helpBuildUtc','footerVersion']) assert.ok(source.includes('id="'+id+'"'),id);
   const h=headerHarness('ja');
   assert.equal(h.$('#languageButton').attrs['aria-label'],'英語に切り替え');
   assert.match(source,/<button[^>]*id="languageButton"[^>]*title="英語に切り替え"[^>]*>EN<\/button>/);
@@ -226,4 +228,26 @@ test('open native dialogs retain their existing flex layout and modal handlers',
   assert.match(source, /helpDialog\.showModal\(\)/);
   assert.match(source, /helpDialog\.close\(\)/);
   assert.match(section('      const AppConfirm', '      window.AppConfirm'), /dialog\.showModal\(\)/);
+});
+
+test('compare imports an actual v1 receipt; content identity does not depend on the selected name', async () => {
+  const h = harness(), tr = await transfer(h, Uint8Array.of(1, 2, 3), {name:'notes.txt'});
+  accept(h, tr); assert.ok(await h.api.verifyRestore()); h.clickReceipt();
+  const receipt = JSON.parse(await h.downloads.at(-1).blob.text());
+  receipt.app.version = '1.0.4'; // v1 schema exported by earlier versions.
+  receipt.file.sha256 = receipt.file.sha256.toUpperCase();
+  const parse = vm.runInNewContext(section('      function parseComparisonReceipt(', '      function initReceiptComparison(') +
+    '\nparseComparisonReceipt', {APP_CONFIG:config, MAX_SOURCE_BYTES:1048576});
+  const out = parse(JSON.stringify(receipt));
+  assert.equal(out.name,'notes.txt'); assert.equal(out.size,3);
+  assert.equal(out.hash, createHash('sha256').update(tr.bytes).digest('hex'));
+  for (const alter of [
+    d=>{d.schemaVersion=2;}, d=>{d.app.name='Other';}, d=>{d.verification.algorithm='Other';},
+    d=>{d.verification.status='failed';}, d=>{d.file.name='';}, d=>{d.file.sizeBytes='3';},
+    d=>{d.file.sizeBytes=1048577;}, d=>{d.file.sha256+='\n';}, d=>{d.file.sha256='0'.repeat(63)+'x';},
+    d=>{d.transport.blockCount=0;}, d=>{d.transport.sizeBytes++;}, d=>{delete d.transport;},
+  ]) {
+    const bad = structuredClone(receipt); alter(bad); assert.equal(parse(JSON.stringify(bad)),null);
+  }
+  for (const bad of ['{','null','true','[]','{}']) assert.equal(parse(bad),null);
 });

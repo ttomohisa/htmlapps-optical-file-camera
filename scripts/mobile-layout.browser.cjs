@@ -3,9 +3,10 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {pathToFileURL}=require('node:url'),{chromium}=require('playwright');
 const cfg={"slug": "optical-file-camera", "bp": 540, "nav": null, "help": "#helpButton", "lang": "#languageButton", "close": "#closeHelpButton", "badge": "[data-i18n=\"localBadge\"]", "hideBadge": false, "selfExtract": true};
+const {checkColdStart}=require('./cold-start.browser.cjs');
 const evidence=path.resolve('test-results/mobile-layout');
 async function bounds(locator,width,height,label,vertical=true){const r=await locator.boundingBox();assert.ok(r&&r.x>=-1&&r.x+r.width<=width+1&&(!vertical||(r.y>=-1&&r.y+r.height<=height+1)),label+': bounds '+JSON.stringify(r));}
-async function main(){fs.mkdirSync(evidence,{recursive:true});const browser=await chromium.launch();try{
+async function main(){fs.mkdirSync(evidence,{recursive:true});const browser=await chromium.launch(process.env.OPTICAL_CHROMIUM ? {executablePath:process.env.OPTICAL_CHROMIUM} : {});try{
 const cases=[];for(const language of ['ja','en'])for(const [width,height]of [[1360,900],[cfg.bp+1,568],[cfg.bp,568],[320,568],[393,252]])cases.push({file:'dist/index.html',language,width,height});
 if(cfg.selfExtract)cases.push({file:'dist/index.self-extract.html',language:'en',width:360,height:640});cases.push({file:cfg.slug+'.html',language:'ja',width:1360,height:900});
 for(const {file,language,width,height}of cases){const context=await browser.newContext({viewport:{width,height},locale:language,reducedMotion:'reduce'}),page=await context.newPage(),errors=[],requests=[],label=`${file} ${language} ${width}x${height}`;
@@ -13,6 +14,7 @@ page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()
 try{await page.goto(pathToFileURL(path.resolve(file)).href);await page.locator(cfg.help).waitFor();
 
 if(await page.locator('html').getAttribute('lang')!==language)await page.locator(cfg.lang).click();
+await checkColdStart(page,language,label);
 assert.equal((await page.locator(cfg.badge).textContent()).trim(),language==='ja'?'完全ローカル処理':'Fully local processing');
 assert.equal(await page.locator('.local-badge').isVisible(),cfg.hideBadge?width>cfg.bp:true,label+': existing badge visibility');if(await page.locator('.local-badge').isVisible())await bounds(page.locator('.local-badge'),width,height,label,false);
 assert.equal(await page.locator('body > footer').isVisible(),width>cfg.bp,label+': informational footer');
@@ -22,8 +24,15 @@ for(const w of [cfg.bp+1,cfg.bp,width]){await page.setViewportSize({width:w,heig
 await page.evaluate(()=>scrollTo({left:0,top:0,behavior:'instant'}));await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+': page width');if(cfg.nav&&width<=cfg.bp)await bounds(page.locator(cfg.nav),width,height,label);
 await page.locator(cfg.help).click();const body=page.locator('#helpDialog .dialog-body');
-
-await body.evaluate(e=>{e.scrollTop=e.scrollHeight;});const last=await body.locator(':scope > :last-child').evaluate(el=>{const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node,last;while(node=walker.nextNode())if(node.textContent.trim())last=node;if(!last)throw Error('No final Help text');const range=document.createRange();range.setStart(last,last.textContent.trimEnd().length-1);range.setEnd(last,last.textContent.trimEnd().length);const r=range.getBoundingClientRect();let top=0,bottom=innerHeight;for(let p=el.parentElement;p;p=p.parentElement)if(/auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowY)){const b=p.getBoundingClientRect();top=Math.max(top,b.top);bottom=Math.min(bottom,b.bottom);}return{top:r.top,bottom:r.bottom,clipTop:top,clipBottom:bottom};});
+const buildDetails=body.locator(':scope > details.build-details');
+assert.ok(await buildDetails.evaluate(el=>!el.open),label+': App Info defaults to collapsed');
+const aboutSummary=buildDetails.locator(':scope > summary');
+await aboutSummary.scrollIntoViewIfNeeded(); await aboutSummary.focus(); await page.keyboard.press('Enter');
+assert.ok(await buildDetails.evaluate(el=>el.open),label+': App Info opens by keyboard');
+const licenseDetails=buildDetails.locator(':scope > details.license-details').filter({has:page.locator('#appLicenseText')});
+const licenseSummary=licenseDetails.locator(':scope > summary');
+await licenseSummary.scrollIntoViewIfNeeded(); await licenseSummary.focus(); await page.keyboard.press('Enter');
+await body.evaluate(e=>{e.scrollTop=e.scrollHeight;});const last=await licenseDetails.locator(':scope > :last-child').evaluate(el=>{const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node,last;while(node=walker.nextNode())if(node.textContent.trim())last=node;if(!last)throw Error('No final Help text');const range=document.createRange();range.setStart(last,last.textContent.trimEnd().length-1);range.setEnd(last,last.textContent.trimEnd().length);const r=range.getBoundingClientRect();let top=0,bottom=innerHeight;for(let p=el.parentElement;p;p=p.parentElement)if(/auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowY)){const b=p.getBoundingClientRect();top=Math.max(top,b.top);bottom=Math.min(bottom,b.bottom);}return{top:r.top,bottom:r.bottom,clipTop:top,clipBottom:bottom};});
 assert.ok(last.top>=last.clipTop-1&&last.bottom<=last.clipBottom+1,label+': actual Help final character '+JSON.stringify(last));assert.ok(await body.evaluate(e=>e.scrollWidth<=e.clientWidth+1),label+': Help width');await bounds(page.locator('#helpDialog .dialog-header'),width,height,label);
 const chrome=await page.locator('#helpDialog').evaluate(dialog=>{const h=dialog.querySelector('.dialog-header'),title=dialog.querySelector('#helpTitle'),close=h.querySelector('button'),rect=e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height};};return{dialog:rect(dialog),header:rect(h),title:rect(title),close:rect(close),versions:[...dialog.querySelectorAll('#footerVersion,#builderVersion')].map(e=>({id:e.id,text:e.textContent,...rect(e)}))};});
 for(const key of ['title','close']){const r=chrome[key],h=chrome.header,d=chrome.dialog;assert.ok(r.x>=Math.max(h.x,d.x)-1&&r.x+r.width<=Math.min(h.x+h.width,d.x+d.width)+1&&r.y>=Math.max(h.y,d.y)-1&&r.y+r.height<=Math.min(h.y+h.height,d.y+d.height)+1,label+': Help '+key+' within header '+JSON.stringify(chrome));}

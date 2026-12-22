@@ -44,7 +44,7 @@ test('Help and confirmation retain native opening, dismissal and confirmation fo
   const help = html.split('\n').find(line => line.includes("const helpDialog = $('#helpDialog')"));
   assert.match(help, /helpDialog\.showModal\(\)/);
   assert.match(help, /\$\('#closeHelpButton'\)\.addEventListener\('click',\(\) => helpDialog\.close\(\)\)/);
-  assert.match(help, /helpDialog\.addEventListener\('click'[\s\S]*getBoundingClientRect\(\)[\s\S]*helpDialog\.close\(\)/);
+  assert.match(help, /helpDialog\.addEventListener\('click'[\s\S]*event\.target !== helpDialog[\s\S]*getBoundingClientRect\(\)[\s\S]*helpDialog\.close\(\)/);
   // Native Escape stays unprevented for Help. Confirmation routes cancellation through finish(false).
   assert.doesNotMatch(html, /helpDialog\.addEventListener\(['"]cancel/);
   const confirm = section('      const AppConfirm', '      window.AppConfirm');
